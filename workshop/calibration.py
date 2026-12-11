@@ -6,18 +6,23 @@ Calibration of the 2025 backcast, applied to every week and both variants.
 
 Structure (workshop/MASTERPLAN.md, section 4.4): every lever is one function
 `lever_<name>(n, variant, config)`, switched on in LEVERS and parametrised in
-PARAMS. Levers run in the order of LEVER_ORDER. Input data lives in
-data/backcast/inputs/ (not tracked by snakemake: run experiments with
+PARAMS. Levers run in the order of LEVER_ORDER; marginal costs of thermal
+plants are computed once at the end (`thermal_costs`) from the reference
+prices, the fuel adders set by the levers, the daily prices (B1) and the
+efficiencies. Input data lives in data/backcast/inputs/ and
+analysis/data/external/ (not tracked by snakemake: run experiments with
 analysis/run_experiment.py, which forces fresh solves).
 
 Rules (MASTERPLAN 7): every number has a source or a physical reason in a
 comment; no week- or date-specific special cases except true input data
 (fuel prices, capacities, availabilities, temperature) looked up by the date
-of the snapshots, so the same code holds for the test week.
+of the snapshots, so the same code holds for the test week. Monthly values
+fitted to measured data leave September out (interpolated from Aug and Oct).
 """
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pypsa
 
@@ -27,18 +32,51 @@ EXTERNAL = ROOT / "analysis" / "data" / "external"
 TZ = "Europe/Berlin"
 
 LEVERS = {
+    "offshore_relocate": True,  # A2
+    "res_capacity_by_date": True,  # A5
+    "res_profiles": True,  # A1, A3
+    "fr_nuclear": True,  # D3
+    "border_limits": True,  # D1
+    "thermal_units": True,  # B2, B2b, B3, reserve out of the market (C5)
+    "thermal_availability": True,  # C5
+    "must_run_biomass_waste": True,  # B4
     "fuel_prices_by_date": True,  # B1
 }
+
+LEVER_ORDER = [
+    "offshore_relocate",
+    "res_capacity_by_date",
+    "res_profiles",
+    "thermal_units",
+    "thermal_availability",
+    "must_run_biomass_waste",
+    "fr_nuclear",
+    "border_limits",
+    "fuel_prices_by_date",
+]
 
 PARAMS = {
     # Reference prices already in the model's marginal costs
     # (resources/de-backcast-2025/costs_2025_processed.csv, config co2 74 EUR/t).
-    "ref_fuel": {"CCGT": 42.9003, "OCGT": 42.9003, "coal": 7.8202},
+    "ref_fuel": {"CCGT": 42.9003, "OCGT": 42.9003, "coal": 7.8202, "lignite": 7.9423},
     "ref_co2": 74.0,
-    # Adders from the traded index to the price at the plant, EUR/MWh_th.
-    # TODO(B2b/B1): source from data/backcast/inputs/thermal_parameters.csv.
-    "gas_adder": 0.0,
-    "coal_adder": 0.0,
+    # Variable O&M per carrier, EUR/MWh_el (same cost file); waste has its
+    # fuel and O&M lumped into VOM there.
+    "vom": {
+        "CCGT": 5.744, "OCGT": 6.0111, "coal": 4.1005, "lignite": 4.1005,
+        "oil": 8.0148, "waste": 35.9309,
+    },
+    # B2: lignite fuel at the mine-mouth marginal cost, EUR/MWh_th. BNetzA
+    # grid-reserve study 2025/26 assumption, range 1.5-4
+    # (data/backcast/inputs/thermal_parameters.csv, README_thermal.md).
+    "lignite_fuel": 3.0,
+    # B2b: gas at the plant = TTF + Gasspeicherumlage (2.99 EUR/MWh until
+    # 30 Jun 2025, 2.89 after) + ~1.0 network/balancing (thermal_parameters.csv).
+    "gas_network_adder": 1.0,
+    "gas_storage_levy": {"2025-01-01": 2.99, "2025-07-01": 2.89},
+    # B2b: hard coal = API2 + transport from ARA ports, per unit 0.5-2.5,
+    # fleet mean 1.6 EUR/MWh_th (thermal_units_de.csv).
+    "coal_transport_default": 1.6,
 }
 
 
@@ -46,33 +84,168 @@ PARAMS = {
 # helpers
 
 
-def local_dates(n: pypsa.Network) -> pd.Index:
+def local_dates(n: pypsa.Network) -> pd.DatetimeIndex:
     """Local (Europe/Berlin) calendar date of each snapshot (snapshots are UTC)."""
     sns = pd.DatetimeIndex(n.snapshots)
     if sns.tz is None:
         sns = sns.tz_localize("UTC")
-    return pd.Index(sns.tz_convert(TZ).normalize().tz_localize(None), name="date")
+    return pd.DatetimeIndex(sns.tz_convert(TZ).normalize().tz_localize(None), name="date")
 
 
-def gens(n: pypsa.Network, carriers, country: str | None = None) -> pd.Index:
+def de_gens(n: pypsa.Network, carriers) -> pd.Index:
     g = n.generators
-    mask = g.carrier.isin([carriers] if isinstance(carriers, str) else carriers)
-    if country is not None:
-        mask &= g.bus.map(n.buses.country) == country
-    return g.index[mask]
+    carriers = [carriers] if isinstance(carriers, str) else carriers
+    return g.index[g.carrier.isin(carriers) & (g.bus.map(n.buses.country) == "DE")]
 
 
-def set_mc_t(n: pypsa.Network, mc: pd.DataFrame) -> None:
-    """Write time-varying marginal costs (snapshots x generators)."""
-    mc = mc.set_axis(n.snapshots, axis=0)
-    mct = n.generators_t.marginal_cost
-    n.generators_t.marginal_cost = pd.concat(
-        [mct.drop(columns=mc.columns, errors="ignore"), mc], axis=1
+def monthly_no_september(values: dict) -> dict:
+    """Monthly values with September replaced by the mean of Aug and Oct."""
+    v = dict(values)
+    v[9] = 0.5 * (v[8] + v[10])
+    return v
+
+
+def set_t(n: pypsa.Network, attr: str, df: pd.DataFrame) -> None:
+    """Write a time-varying generator attribute (snapshots x generators)."""
+    df = df.set_axis(n.snapshots, axis=0)
+    cur = getattr(n.generators_t, attr)
+    setattr(
+        n.generators_t,
+        attr,
+        pd.concat([cur.drop(columns=df.columns, errors="ignore"), df], axis=1),
     )
+
+
+# State shared between levers of one call of calibrate(); reset each call.
+STATE: dict = {}
 
 
 # --------------------------------------------------------------------------
 # levers
+
+
+def lever_offshore_relocate(n, variant, config):
+    """
+    A2: German offshore wind at its real grid connection points.
+
+    PyPSA-Eur spreads the national offshore total by near-shore potential, so
+    7.4 of 9.5 GW run on Baltic weather although ~1.8 GW of German offshore
+    is in the Baltic. data/backcast/inputs/offshore_connection_points.csv lists
+    the farms in service before 2025 with their onshore connection point
+    (TenneT / 50Hertz project pages, Wikipedia "Offshore-HGÜ-Systeme"; see
+    README_offshore.md). The model's German offshore total is kept and split
+    by these shares; each connection bus uses the profile of the offshore
+    region its farms lie in (column profile_region_bus).
+    """
+    cp = pd.read_csv(INPUTS / "offshore_connection_points.csv")
+    cp = cp[cp.in_service_2025_weeks.astype(bool)]
+    share = cp.groupby("model_bus").capacity_mw.sum() / cp.capacity_mw.sum()
+    w = cp.groupby(["model_bus", "profile_region_bus"]).capacity_mw.sum()
+    w = w / w.groupby(level=0).transform("sum")
+
+    g = n.generators
+    de = g.index[g.carrier.str.startswith("offwind") & (g.bus.map(n.buses.country) == "DE")]
+    total = g.loc[de, "p_nom"].sum()
+    pmax = n.generators_t.p_max_pu
+    region_profile = {b: pmax[grp.index[0]] for b, grp in g.loc[de].groupby("bus")}
+    template = g.loc[de].sort_values("p_nom").iloc[-1]
+    n.remove("Generator", de)
+    keep = ["carrier", "marginal_cost", "efficiency", "build_year", "lifetime"]
+    attrs = {k: template[k] for k in keep if k in template}
+    for bus, s in share.items():
+        prof = sum(w.loc[bus][r] * region_profile[r] for r in w.loc[bus].index)
+        n.add(
+            "Generator", f"{bus} offwind-ac-relocated", bus=bus, p_nom=total * s,
+            p_max_pu=prof.values, **attrs,
+        )  # fmt: skip
+
+
+def lever_thermal_units(n, variant, config):
+    """
+    B2/B2b/B3 and reserve: German thermal units as in the 2025 market.
+
+    data/backcast/inputs/thermal_units_de.csv (README_thermal.md): per model
+    generator the capacity in the market in 2025 (BNetzA Kraftwerksliste;
+    Netzreserve, Kapazitaetsreserve, special grid plants and temporarily
+    closed units removed, Mannheim double count fixed, Wilhelmshaven added),
+    the efficiency by vintage (OPSD efficiency data, unit data for lignite
+    and coal) and the coal transport adder per site.
+    """
+    u = pd.read_csv(INPUTS / "thermal_units_de.csv").set_index("generator")
+    g = n.generators
+    new = u.index.difference(g.index)
+    for name in new:
+        r = u.loc[name]
+        if r.p_nom_market_2025_mw <= 0 or r.bus not in n.buses.index:
+            continue
+        ref = de_gens(n, r.carrier)
+        tmpl = g.loc[ref].iloc[0]
+        n.add(
+            "Generator", name, bus=r.bus, carrier=r.carrier, p_nom=0.0,
+            efficiency=tmpl.efficiency, marginal_cost=tmpl.marginal_cost,
+        )  # fmt: skip
+        STATE["eff0"][name] = tmpl.efficiency
+        STATE["mc0"][name] = tmpl.marginal_cost
+    g = n.generators
+    idx = u.index.intersection(g.index)
+    g.loc[idx, "p_nom"] = u.loc[idx, "p_nom_market_2025_mw"].values
+    eff = u.loc[idx, "efficiency_suggested"].dropna()
+    g.loc[eff.index, "efficiency"] = eff.values
+    adder = u.loc[idx].query("carrier == 'coal'").coal_transport_adder_eur_mwh_th
+    STATE["fuel_adder"].update(adder.fillna(PARAMS["coal_transport_default"]).to_dict())
+    STATE["lignite_fuel"] = PARAMS["lignite_fuel"]
+    STATE["gas_adder"] = True
+
+
+def lever_thermal_availability(n, variant, config):
+    """
+    C5: planned and forced outages of German thermal plants by season.
+
+    p_max_pu from thermal_parameters.csv (availability_p_max_pu): literature
+    energy availability 0.80-0.85, unplanned outages 6-9 %, consistent with
+    observed winter maxima (lignite 0.88-0.93 of capacity).
+    """
+    season = {12: "w", 1: "w", 2: "w", 11: "w", 3: "w", 4: "s", 10: "s"}
+    avail = {
+        "lignite": {"w": 0.90, "s": 0.85, "u": 0.78},
+        "coal": {"w": 0.90, "s": 0.85, "u": 0.80},
+        "CCGT": {"w": 0.93, "s": 0.88, "u": 0.85},
+        "OCGT": {"w": 0.95, "s": 0.90, "u": 0.88},
+    }
+    months = local_dates(n).month
+    cols = {}
+    for c, v in avail.items():
+        pu = np.array([v[season.get(m, "u")] for m in months])
+        for name in de_gens(n, c):
+            cols[name] = pu
+    set_t(n, "p_max_pu", pd.DataFrame(cols))
+
+
+def lever_must_run_biomass_waste(n, variant, config):
+    """
+    B4: biomass and waste as flat must-run at the measured monthly level.
+
+    Biomass plants are paid a fixed EEG tariff or run heat-led and produce
+    3.6-4.6 GW flat (Energy-Charts public net generation 2025, without
+    September), not the model's 9 GW dispatched at 20 EUR/MWh. Waste
+    incinerators run ~1 GW as must-run (waste must be burnt), not 3.1 GW at
+    114 EUR/MWh. Monthly means from thermal_parameters.csv (must_run_mean);
+    September interpolated from Aug and Oct.
+    """
+    p = pd.read_csv(INPUTS / "thermal_parameters.csv")
+    p = p[p.parameter == "must_run_mean"].astype({"value": float})
+    month = p.applies_to.str.extract(r"month (\d+)")[0].astype(int)
+    months = local_dates(n).month
+    for carrier in ["biomass", "waste"]:
+        gw = monthly_no_september(
+            dict(zip(month[p.carrier == carrier], p.value[p.carrier == carrier]))
+        )
+        idx = de_gens(n, carrier)
+        cap = n.generators.loc[idx, "p_nom"].sum() / 1e3
+        pu = np.array([min(gw[m] / cap, 1.0) for m in months])
+        df = pd.DataFrame({name: pu for name in idx})
+        set_t(n, "p_max_pu", df)
+        set_t(n, "p_min_pu", df)
 
 
 def lever_fuel_prices_by_date(n, variant, config):
@@ -81,46 +254,239 @@ def lever_fuel_prices_by_date(n, variant, config):
 
     Source: analysis/data/external/fuel/fuel_prices_by_delivery_day.csv, the
     last close on or before D-2, i.e. known before the day-ahead auction on
-    D-1 (allowed input for any week). Marginal cost changes by
-    (d_fuel + co2_intensity * d_co2) / efficiency against the reference prices
-    in the model. Lignite, oil, waste: only CO2 changes here.
+    D-1 (allowed input for any week). Used by thermal_costs().
     """
-    p = PARAMS
     fp = pd.read_csv(
         EXTERNAL / "fuel/fuel_prices_by_delivery_day.csv",
         index_col="delivery_day",
         parse_dates=True,
     )
-    day = fp.reindex(local_dates(n), method="ffill")
+    STATE["daily"] = fp.reindex(local_dates(n), method="ffill")
+
+def bidding_zone(n, bus):
+    """Bidding zone of a bus: DE and LU merged, DK split at the Great Belt (11 degE)."""
+    c = n.buses.at[bus, "country"]
+    if c in ("DE", "LU"):
+        return "DE_LU"
+    if c == "DK":
+        return "DK2" if n.buses.at[bus, "x"] > 11.0 else "DK1"
+    return c
+
+
+def border_limit_series(n, a, b, hourly, static):
+    """Trade limit a>b in MW per snapshot: hourly maxBEX (Core) or static NTC."""
+    col = f"{a}>{b}"
+    if col in hourly.columns:
+        return hourly[col].values.astype(float)
+    s = static[static.direction == col]
+    if len(s):
+        return np.full(len(n.snapshots), float(s.market_limit_median_mw.iloc[0]))
+    return None
+
+
+def lever_border_limits(n, variant, config):
+    """
+    D1: cross-border capacity at the trade limits of the day-ahead market.
+
+    The model allows 70 % of the physical rating of every cross-border line,
+    about 3x what the market could trade (e.g. DE-NL 9.5 GW vs. maxBEX
+    2.8/5.4 GW, DE-CH 14 GW vs. NTC 0.8/4 GW). Every cross-border line and
+    link is replaced by a link (transport model across borders, as in market
+    coupling) whose limit per direction is the ex-ante trade limit:
+    Core maxBEX per hour (JAO Publication Tool, ex ante), NTC for the other
+    borders (data/backcast/inputs/border_limits*.csv, README_borders.md),
+    never more than the physical capacity in the model. maxBEX are unilateral
+    maxima; for Germany the exports (imports) to Core neighbours are scaled
+    per hour so that their sum does not exceed maxNetPos (minNetPos).
+    Same limits in both variants, so that the grid run cannot export its way
+    out of congestion (MASTERPLAN D1).
+    """
+    hourly = pd.read_csv(INPUTS / "border_limits_hourly.csv.gz", index_col=0, parse_dates=True)
+    sns = pd.DatetimeIndex(n.snapshots)
+    hourly = hourly.reindex(sns.tz_localize(None) if sns.tz else sns, method="ffill")
+    static = pd.read_csv(INPUTS / "border_limits.csv")
+    core = ["AT", "BE", "CZ", "FR", "NL", "PL"]
+
+    # simultaneous-exchange scaling of German Core borders
+    exp = sum(hourly[f"DE_LU>{c}"] for c in core)
+    imp = sum(hourly[f"{c}>DE_LU"] for c in core)
+    f_exp = np.minimum(1.0, hourly["maxNetPos_DE"] / exp).values
+    f_imp = np.minimum(1.0, -hourly["minNetPos_DE"] / imp).values
+
+    def limit(a, b):
+        lim = border_limit_series(n, a, b, hourly, static)
+        if lim is None:
+            return None
+        if a == "DE_LU" and b in core:
+            lim = lim * f_exp
+        if b == "DE_LU" and a in core:
+            lim = lim * f_imp
+        return lim
+
+    # collect cross-border branches with their physical capacity
+    rows = []
+    for name, l in n.lines.iterrows():
+        za, zb = bidding_zone(n, l.bus0), bidding_zone(n, l.bus1)
+        if za != zb:
+            rows.append(("Line", name, l.bus0, l.bus1, za, zb, l.s_nom * l.s_max_pu))
+    for name, l in n.links.iterrows():
+        if l.carrier not in ("DC", ""):
+            continue
+        za, zb = bidding_zone(n, l.bus0), bidding_zone(n, l.bus1)
+        if za != zb:
+            rows.append(("Link", name, l.bus0, l.bus1, za, zb, l.p_nom * l.p_max_pu))
+    br = pd.DataFrame(rows, columns=["comp", "name", "bus0", "bus1", "z0", "z1", "cap"])
+    br["pair"] = [tuple(sorted(p)) for p in zip(br.z0, br.z1)]
+
+    for pair, grp in br.groupby("pair"):
+        a, b = pair
+        ab, ba = limit(a, b), limit(b, a)
+        if ab is None or ba is None:
+            continue  # no market data: keep the physical branch
+        phys = grp.cap.sum()
+        ab, ba = np.minimum(ab, phys), np.minimum(ba, phys)
+        for _, r in grp.iterrows():
+            share = r.cap / phys
+            fwd, bwd = (ab, ba) if (r.z0, r.z1) == (a, b) else (ba, ab)
+            p_nom = max(share * max(fwd.max(), bwd.max()), 1.0)
+            n.remove(r.comp, r["name"])
+            n.add(
+                "Link", f"{r['name']} border", bus0=r.bus0, bus1=r.bus1, carrier="DC",
+                p_nom=p_nom, p_max_pu=share * fwd / p_nom, p_min_pu=-share * bwd / p_nom,
+            )  # fmt: skip
+
+
+def lever_fr_nuclear(n, variant, config):
+    """
+    D3: French nuclear availability of 2025 from REMIT notices, ex ante.
+
+    The model copies 2024 (flat 0.715). data/backcast/inputs/
+    fr_nuclear_availability_2025.csv: per hour the available capacity in the
+    last version of each RTE unavailability notice published before the
+    day-ahead auction (D-1 12:00 Paris), see README_borders.md.
+    """
+    fr = pd.read_csv(INPUTS / "fr_nuclear_availability_2025.csv", index_col=0, parse_dates=True)
+    sns = pd.DatetimeIndex(n.snapshots)
+    avail = fr.available_mw_exante.reindex(sns, method="ffill").values
+    g = n.generators
+    idx = g.index[(g.carrier == "nuclear") & (g.bus.map(n.buses.country) == "FR")]
+    pu = np.clip(avail / g.loc[idx, "p_nom"].sum(), 0, 1)
+    set_t(n, "p_max_pu", pd.DataFrame({name: pu for name in idx}))
+
+
+def lever_res_capacity_by_date(n, variant, config):
+    """
+    A5: German solar, onshore and offshore capacity at the date of the week.
+
+    The model uses the mean of end-2024 and end-2025 (solar 109.5 GW); solar
+    grew by ~17 GW during 2025. data/backcast/inputs/capacity_by_date_de.csv
+    (Energy-Charts installed capacity, MaStR based, end-of-month stock
+    interpolated per day; README_res_fits.md). Scaled per carrier with the
+    capacity at the middle of the solved window; spatial pattern kept.
+    """
+    cap = pd.read_csv(INPUTS / "capacity_by_date_de.csv", parse_dates=["date"])
+    mid = local_dates(n)[len(n.snapshots) // 2]
+    groups = {"solar": ["solar", "solar-hsat"], "onwind": ["onwind"],
+              "offwind": ["offwind-ac", "offwind-dc", "offwind-float"]}
+    g = n.generators
+    for key, carriers in groups.items():
+        row = cap[(cap.carrier == key) & (cap.date == mid)]
+        if row.empty:
+            continue
+        idx = g.index[g.carrier.isin(carriers) & (g.bus.map(n.buses.country) == "DE")]
+        total = g.loc[idx, "p_nom"].sum()
+        if total > 0:
+            g.loc[idx, "p_nom"] *= row.gw.iloc[0] * 1e3 / total
+
+
+def lever_res_profiles(n, variant, config):
+    """
+    A1/A3: German wind and solar availability mapped to the measured fleet.
+
+    Fleet capacity-factor curves fitted to measured public net generation
+    plus TSO curtailment, 2025 without September, hours with price > 0
+    (leave-one-month-out validated; data/backcast/inputs/README_res_fits.md):
+    onshore flattens the peaks (model 0.8 -> 0.63); offshore on the A2
+    profiles (wind_cf_mapping_offshore_a2.csv) brings CF 0.51 -> 0.35 (wakes,
+    power curve of large clusters, cable losses). Solar: seasonal scale
+    0.55 + 0.125 cos(2 pi (doy-172)/365.25) of the model profile (public
+    feed-in: the model load excludes self-consumption; DSO-level losses).
+    """
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("am", ROOT / "analysis/fits/apply_mapping.py")
+    am = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(am)
+    m = am.load_wind_mapping(INPUTS / "wind_cf_mapping.csv")
+    if LEVERS.get("offshore_relocate"):
+        m.update(am.load_wind_mapping(INPUTS / "wind_cf_mapping_offshore_a2.csv"))
+    m = {k: v for k, v in m.items() if k in ("onwind", "offwind")}
+    g = n.generators
+    de = g.bus.map(n.buses.country) == "DE"
+    pmax = n.generators_t.p_max_pu
+    wind = g.index[de & g.carrier.isin(["onwind", "offwind-ac", "offwind-dc", "offwind-float"])]
+    wind = wind.intersection(pmax.columns)
+    pmax[wind] = am.map_cf(pmax[wind], m, carriers=g.carrier[wind], p_nom=g.p_nom[wind])
+    sp = pd.read_csv(INPUTS / "solar_mapping.csv", index_col="parameter")
+    solar = g.index[de & g.carrier.isin(["solar", "solar-hsat"])].intersection(pmax.columns)
+    local = pd.DatetimeIndex(local_dates(n))
+    s = am.solar_scale(local, float(sp.at["a", "value"]), float(sp.at["b", "value"])).to_numpy()
+    pmax[solar] = (pmax[solar] * s[:, None]).clip(0, 1)
+
+
+def thermal_costs(n):
+    """
+    Marginal cost of every fossil generator, time-varying.
+
+    fuel at plant = implied reference fuel price (from the model's static
+    marginal cost and efficiency) + change of the index price (B1)
+    + adders (B2b); mc = (fuel + co2_intensity * co2_price) / efficiency + VOM.
+    """
+    p = PARAMS
     ci = n.carriers.co2_emissions
-    d_fuel = {
-        "CCGT": day.ttf_eur_mwh + p["gas_adder"] - p["ref_fuel"]["CCGT"],
-        "OCGT": day.ttf_eur_mwh + p["gas_adder"] - p["ref_fuel"]["OCGT"],
-        "coal": day.api2_eur_mwh_th + p["coal_adder"] - p["ref_fuel"]["coal"],
+    dates = local_dates(n)
+    daily = STATE.get("daily")
+    T = len(n.snapshots)
+    co2 = daily.eua_eur_t.values if daily is not None else np.full(T, p["ref_co2"])
+    levy = pd.Series(p["gas_storage_levy"])
+    levy.index = pd.to_datetime(levy.index)
+    gas_levy = levy.reindex(dates, method="ffill").values
+    d_index = {
+        "gas": (daily.ttf_eur_mwh.values - p["ref_fuel"]["CCGT"]) if daily is not None else 0.0,
+        "coal": (daily.api2_eur_mwh_th.values - p["ref_fuel"]["coal"]) if daily is not None else 0.0,
     }
-    d_co2 = day.eua_eur_t - p["ref_co2"]
-    idx = n.generators.index[n.generators.carrier.map(ci).fillna(0) > 0]
-    g = n.generators.loc[idx]
-    base = (
-        n.generators_t.marginal_cost.reindex(index=n.snapshots, columns=idx)
-        .fillna(g.marginal_cost)
-    )
+    g = n.generators
+    idx = g.index[g.carrier.map(ci).fillna(0) > 0]
     cols = {}
-    for name, row in g.iterrows():
-        delta = d_co2.values * ci.get(row.carrier, 0.0)
-        if row.carrier in d_fuel:
-            delta = delta + d_fuel[row.carrier].values
-        cols[name] = base[name].values + delta / row.efficiency
-    set_mc_t(n, pd.DataFrame(cols))
-
-
-LEVER_ORDER = [
-    "fuel_prices_by_date",
-]
+    for name in idx:
+        c = g.at[name, "carrier"]
+        vom = p["vom"].get(c, 0.0)
+        eff0 = STATE["eff0"].get(name, g.at[name, "efficiency"])
+        mc0 = STATE["mc0"].get(name, g.at[name, "marginal_cost"])
+        fuel = (mc0 - vom) * eff0 - ci[c] * p["ref_co2"]  # implied fuel price
+        fuel = np.full(T, fuel)
+        if c in ("CCGT", "OCGT"):
+            fuel = fuel + d_index["gas"]
+            if STATE.get("gas_adder") and g.at[name, "bus"] in n.buses.index[n.buses.country == "DE"]:
+                fuel = fuel + gas_levy + p["gas_network_adder"]
+        elif c == "coal":
+            fuel = fuel + d_index["coal"] + STATE["fuel_adder"].get(name, 0.0)
+        elif c == "lignite" and STATE.get("lignite_fuel") is not None:
+            if n.buses.at[g.at[name, "bus"], "country"] == "DE":
+                fuel = np.full(T, STATE["lignite_fuel"])
+        cols[name] = (fuel + ci[c] * co2) / g.at[name, "efficiency"] + vom
+    set_t(n, "marginal_cost", pd.DataFrame(cols))
 
 
 def calibrate(n: pypsa.Network, variant: str, config: dict) -> None:
     """Apply all switched-on levers in order (see LEVERS, PARAMS)."""
+    STATE.clear()
+    STATE.update(
+        eff0=n.generators.efficiency.to_dict(),
+        mc0=n.generators.marginal_cost.to_dict(),
+        fuel_adder={},
+    )
     for name in LEVER_ORDER:
         if LEVERS.get(name):
             globals()[f"lever_{name}"](n, variant, config)
+    thermal_costs(n)

@@ -1,0 +1,34 @@
+farm,sea,capacity_mw,connection_point,lat,lon,model_bus,in_service_from,source,grid_connection_system,farm_lat,farm_lon,profile_region_bus,in_service_2025_weeks,note
+alpha ventus,North Sea,60.48,Hagermarsch,53.619,7.284,DE0 36AC,2010-04-27,https://www.tennet.eu/de-en/projects/alpha-ventus,alpha ventus AC 110 kV,54.0083,6.5983,DE0 36AC,True,110 kV; nearest transmission node Emden
+BARD Offshore 1,North Sea,400.0,Diele,53.126,7.313,DE0 56AC,2013-08-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,BorWin1 (NOR-6-1),54.3583,5.975,DE0 36AC,True,
+Riffgat,North Sea,113.4,Emden/Ost,53.357,7.244,DE0 36AC,2014-02-12,https://www.tennet.eu/de/projekte/riffgat,Riffgat AC 155 kV (NOR-0-1),53.69,6.48,DE0 36AC,True,"Emden/Borssum until spring 2023, now Emden/Ost; same model bus"
+Amrumbank West,North Sea,302.4,Buettel,53.918,9.234,DE0 44AC,2015-10-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,HelWin2 (NOR-4-2),54.5,7.8,DE0 36AC,True,
+Borkum Riffgrund 1,North Sea,312.0,Doerpen/West,52.977,7.298,DE0 56AC,2015-10-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,DolWin1 (NOR-2-2),53.9667,6.55,DE0 36AC,True,
+Butendiek,North Sea,288.0,Buettel,53.918,9.234,DE0 44AC,2015-08-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,SylWin1 (NOR-5-1),54.9,7.75,DE0 44AC,True,
+DanTysk,North Sea,302.4,Buettel,53.918,9.234,DE0 44AC,2015-04-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,SylWin1 (NOR-5-1),55.15,7.175,DE0 44AC,True,
+Global Tech I,North Sea,400.0,Emden/Ost,53.357,7.244,DE0 36AC,2015-09-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,BorWin3 (NOR-8-1),54.5,6.3583,DE0 36AC,True,originally on BorWin2 (Diele); Wikipedia now lists BorWin3; Diele->56AC vs Emden/Ost->36AC
+Meerwind Sued/Ost,North Sea,288.0,Buettel,53.918,9.234,DE0 44AC,2015-02-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,HelWin1 (NOR-4-1),54.3833,7.6833,DE0 36AC,True,
+Nordsee Ost,North Sea,295.2,Buettel,53.918,9.234,DE0 44AC,2015-05-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,HelWin1 (NOR-4-1),54.4333,7.6833,DE0 36AC,True,
+Trianel Windpark Borkum 1,North Sea,200.0,Doerpen/West,52.977,7.298,DE0 56AC,2015-06-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,DolWin1 (NOR-2-2),54.0461,6.4569,DE0 36AC,True,
+Gode Wind 1,North Sea,346.0,Doerpen/West,52.977,7.298,DE0 56AC,2017-06-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,DolWin2 (NOR-3-1),54.0667,7.0333,DE0 36AC,True,grid connection 330 MW
+Gode Wind 2,North Sea,264.0,Doerpen/West,52.977,7.298,DE0 56AC,2017-06-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,DolWin2 (NOR-3-1),54.05,7.0167,DE0 36AC,True,grid connection 252 MW
+Nordergruende,North Sea,110.7,Inhausen,53.588,8.059,DE0 36AC,2017-10-31,https://de.wikipedia.org/wiki/Offshore-Windpark_Nordergr%C3%BCnde,Nordergruende AC 155 kV (NOR-0-2),53.8333,8.1667,DE0 36AC,True,
+Nordsee One,North Sea,332.1,Doerpen/West,52.977,7.298,DE0 56AC,2017-12-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,DolWin2 (NOR-3-1),53.9667,6.8,DE0 36AC,True,
+Sandbank,North Sea,288.0,Buettel,53.918,9.234,DE0 44AC,2017-01-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,SylWin1 (NOR-5-1),55.1833,6.85,DE0 36AC,True,
+Veja Mate,North Sea,402.0,Diele,53.126,7.313,DE0 56AC,2017-05-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,BorWin2 (NOR-6-2),54.3169,5.8708,DE0 36AC,True,
+Borkum Riffgrund 2,North Sea,464.8,Doerpen/West,52.977,7.298,DE0 56AC,2019-04-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,DolWin3 (NOR-2-3),53.9558,6.4958,DE0 36AC,True,NVP Doerpen/West per O-NEP
+Deutsche Bucht,North Sea,260.4,Diele,53.126,7.313,DE0 56AC,2019-10-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,BorWin2 (NOR-6-2),54.305,5.7989,DE0 36AC,True,
+Merkur Offshore,North Sea,396.0,Doerpen/West,52.977,7.298,DE0 56AC,2019-06-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,DolWin3 (NOR-2-3),54.0333,6.55,DE0 36AC,True,
+Hohe See,North Sea,521.85,Emden/Ost,53.357,7.244,DE0 36AC,2019-11-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,BorWin3 (NOR-8-1),54.4333,6.3167,DE0 36AC,True,
+Albatros,North Sea,117.6,Diele,53.126,7.313,DE0 56AC,2020-01-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,BorWin2 (NOR-6-2),54.5,6.4,DE0 36AC,True,some sources: BorWin3 (Emden/Ost)
+Trianel Windpark Borkum 2,North Sea,203.2,Doerpen/West,52.977,7.298,DE0 56AC,2020-08-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,DolWin1 (NOR-2-2),54.05,6.4661,DE0 36AC,True,
+Kaskasi,North Sea,342.0,Buettel,53.918,9.234,DE0 44AC,2023-03-01,https://de.wikipedia.org/wiki/Offshore-HG%C3%9C-Systeme,HelWin2 (NOR-4-2),54.4889,7.695,DE0 36AC,True,
+Gode Wind 3,North Sea,242.0,Emden/Ost,53.357,7.244,DE0 36AC,2024-05-01,https://www.offshorewind.biz/2025/03/06/gode-wind-3-enters-commercial-operation,DolWin6 (NOR-3-3),54.0369,7.11,DE0 36AC,True,"first power 2024-05, fully commissioned 2025-02-28; nameplate 253 MW"
+Borkum Riffgrund 3,North Sea,913.0,Emden/Ost,53.357,7.244,DE0 36AC,2025-12-03,https://de.wikipedia.org/wiki/Liste_der_deutschen_Offshore-Windparks,DolWin5 (NOR-1-1),54.0469,6.2339,DE0 36AC,False,first power 2025-12-03; NOT in service in Jan/Jun/Sep 2025 weeks
+He Dreiht,North Sea,960.0,Garrel/Ost,52.937,8.088,DE0 36AC,2025-11-25,https://de.wikipedia.org/wiki/Liste_der_deutschen_Offshore-Windparks,BorWin5 (NOR-7-1),54.365,6.186,DE0 36AC,False,"first power 2025-11-25; NOT in service in Jan/Jun/Sep 2025 weeks; Garrel/Ost not in base grid, mapped via Cloppenburg 220 kV"
+EnBW Baltic 1,Baltic Sea,48.3,Bentwisch,54.109,12.208,DE0 62AC,2011-05-02,https://de.wikipedia.org/wiki/Liste_der_deutschen_Offshore-Windparks,OST-3-1 AC 150 kV,54.6089,12.6511,DE0 37AC,True,
+EnBW Baltic 2,Baltic Sea,288.0,Bentwisch,54.109,12.208,DE0 62AC,2015-09-01,https://de.wikipedia.org/wiki/Liste_der_deutschen_Offshore-Windparks,OST-3-2 AC 150 kV,54.9819,13.1619,DE0 37AC,True,
+Wikinger,Baltic Sea,353.5,Lubmin,54.143,13.665,DE0 37AC,2018-10-01,https://de.wikipedia.org/wiki/Liste_der_deutschen_Offshore-Windparks,Ostwind 1 (OST-1-x) AC 220 kV,54.8339,14.0681,DE0 37AC,True,
+Arkona,Baltic Sea,384.0,Lubmin,54.143,13.665,DE0 37AC,2019-04-01,https://de.wikipedia.org/wiki/Liste_der_deutschen_Offshore-Windparks,Ostwind 1 (OST-1-x) AC 220 kV,54.7819,14.1211,DE0 37AC,True,
+Arcadis Ost 1,Baltic Sea,257.2,Lubmin,54.143,13.665,DE0 37AC,2023-12-01,https://www.50hertz.com/de/Netz/Netzausbau/ProjekteaufSee/Ostwind2,Ostwind 2 (OST-2-1) AC 220 kV,54.8231,13.6431,DE0 37AC,True,
+Baltic Eagle,Baltic Sea,476.25,Lubmin,54.143,13.665,DE0 37AC,2024-10-16,https://www.50hertz.com/de/Netz/Netzausbau/ProjekteaufSee/Ostwind2,Ostwind 2 (OST-2-2/3) AC 220 kV,54.83,13.855,DE0 37AC,True,all turbines installed and grid-connected Oct 2024; full commissioning announced Jul 2025

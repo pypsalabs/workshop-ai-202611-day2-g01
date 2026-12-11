@@ -1,0 +1,11 @@
+parameter,value,note
+form,"p_max_pu_new = (a + b*cos(2*pi*(dayofyear-172)/365.25)) * p_max_pu, all German solar generators (p_nom = module/DC); public net feed-in definition (model load = ENTSO-E/Energy-Charts public load, without self-consumption)",recommended
+a,0.5512,"seasonal scale, annual mean"
+b,0.1252,seasonal amplitude (+ in June)
+scale_mid_sep,0.5583,for reference: value on 17 Sep
+scale,0.5832,"alternative (constant): fitted, scale+cap variant"
+cap,0.8036,alternative (constant): fitted per-generator cap (fraction of module capacity)
+scale_with_mastr_cap,0.5833,alternative (constant): scale fitted with cap fixed to MaStR AC/DC
+cap_mastr_ac_dc,0.9152,"alternative (constant): Energy-Charts Solar AC / Solar DC, 2025 mean"
+scale_only,0.5833,alternative (constant): scale fitted without cap
+fit_hours,1814,"alternative (constant): 2025 without Sep, price>0, TSO RES curtailment<200 MW, daylight"

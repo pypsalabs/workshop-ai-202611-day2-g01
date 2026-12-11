@@ -1,0 +1,26 @@
+interconnector,model_zone,external_zone,type,capacity_mw,ntc_to_external_mw,ntc_from_external_mw,model_bus,landing_point_model_side,lat,lon,dist_to_bus_km,in_service_2025,price_representation,capacity_source
+NordLink,DE_LU,NO2,HVDC,1400,1400,1400,DE0 44AC,Wilster,53.92,9.37,13,yes,NO2 water value (season),Statnett/TenneT rating; capacity in cNTC with DK1-DE
+Baltic Cable,DE_LU,SE4,HVDC,600,615,600,DE0 54AC,Luebeck-Herrenwyk,53.90,10.80,59,yes,SE4 water/nuclear value (season),Baltic Cable AB rating
+Skagerrak 1-4,DK1,NO2,HVDC,1700,1632,1632,DK0 1AC,Tjele,56.48,9.57,22,yes,NO2 water value (season),Energinet/Statnett rating; NTC typically 1632
+Konti-Skan 1-2,DK1,SE3,HVDC,740,715,740,DK0 1AC,Vester Hassing,57.06,10.12,63,yes,SE3 water/nuclear value (season),Energinet/SvK rating
+Viking Link,DK1,GB,HVDC,1400,1400,1400,DK0 0AC,Revsing,55.51,9.13,22,yes (full 1400 MW since 2024),GB gas-set,National Grid/Energinet rating
+Oresund AC cables,DK2,SE4,AC,1700,1300,1700,DK1 0AC,Hovegaard/Gorloese (Zealand),55.85,12.45,38,yes,SE4 water/nuclear value (season),Energinet NTC DK2>SE4 1300 / SE4>DK2 1700
+NorNed,NL,NO2,HVDC,700,700,700,NL0 2AC,Eemshaven,53.44,6.84,64,yes,NO2 water value (season),TenneT/Statnett rating
+BritNed,NL,GB,HVDC,1000,1000,1000,NL0 1AC,Maasvlakte,51.96,4.02,33,yes,GB gas-set,BritNed rating
+Nemo Link,BE,GB,HVDC,1000,1000,1000,BE0 1AC,Zeebrugge/Herdersbrug,51.27,3.23,74,yes,GB gas-set,Nemo Link rating
+IFA,FR,GB,HVDC,2000,2000,2000,FR0 3AC,Les Mandarins (Calais),50.89,1.80,202,yes,GB gas-set,National Grid/RTE rating
+ElecLink,FR,GB,HVDC,1000,1000,1000,FR0 3AC,Les Mandarins (Calais),50.92,1.78,202,yes,GB gas-set,ElecLink rating
+IFA2,FR,GB,HVDC,1000,1000,1000,FR0 3AC,Tourbe (Caen),49.10,-0.12,188,yes,GB gas-set,National Grid/RTE rating
+FR-ES east (Baixas-Santa Llogaia HVDC + AC),FR,ES,HVDC+AC,,2800,2500,FR0 0AC,Baixas,42.75,2.82,254,yes,ES solar/gas (hour-of-day),"REE/RTE; total FR-ES NTC ~2800-3500 (FR>ES), ~2500-3000 (ES>FR), split east ~2/3 west ~1/3; check ENTSO-E TP forecasted NTC"
+FR-ES west (Argia-Hernani/Arkale AC),FR,ES,AC,,800,700,FR0 1AC,Argia,43.35,-1.55,380,yes,ES solar/gas (hour-of-day),as above
+FR-IT (AC + Savoie-Piemonte HVDC 1200),FR,IT_NORD,AC+HVDC,,4000,1500,FR0 0AC,Albertville/Grande Ile,45.45,6.30,159,yes,IT-North gas-set,"Terna/RTE: NTC FR>IT ~3000-4350 incl. HVDC; IT>FR ~1000-2000 (estimate, check ENTSO-E TP)"
+CH-IT,CH,IT_NORD,AC,,2400,1500,CH0 1AC,Ticino/Valais,46.20,8.90,77,yes,IT-North gas-set,"Swissgrid D-2 NTC (2026 days, proxy): CH>IT 1000-4900, median ~2400; IT>CH 1400-3400, median ~1500-2000"
+AT-IT (Lienz-Soverzene 220 kV),AT,IT_NORD,AC,,300,200,AT0 2AC,Lienz,46.83,12.77,101,yes,IT-North gas-set,"Terna/APG NTC ~300 (estimate)"
+AT-SI (Core),AT,SI,AC,,2413,3159,AT0 0AC,Kainachtal,46.70,15.40,143,yes,SI/HU/SK nuclear+gas,"JAO Core maxBEX 2025 median (p10-p90 in border_limits.csv); bound by maxNetPos AT"
+AT-HU (Core),AT,HU,AC,,3500,3979,AT0 0AC,Wien Suedost,47.90,16.80,51,yes,SI/HU/SK nuclear+gas,JAO Core maxBEX 2025 median
+CZ-SK (Core),CZ,SK,AC,,3049,4061,CZ0 1AC,Nosovice/Sokolnice,49.30,17.90,43,yes,SI/HU/SK nuclear+gas,JAO Core maxBEX 2025 median
+PL-SK (Core),PL,SK,AC,,2603,4022,PL0 1AC,Krosno,49.60,21.00,160,yes,SI/HU/SK nuclear+gas,JAO Core maxBEX 2025 median
+LitPol Link,PL,LT,AC (B2B removed after Baltic sync Feb 2025),500,500,500,PL0 0AC,Elk,53.82,22.36,241,yes,LT gas-set,PSE/Litgrid rating (NTC ~500)
+SwePol,PL,SE4,HVDC,600,600,600,PL0 2AC,Slupsk,54.50,16.88,205,yes,SE4 water/nuclear value (season),SwePol rating (PL>SE4 often limited by PSE)
+PL-UA,PL,UA,AC,,0,300,PL0 0AC,Zamosc,50.70,23.30,171,yes (limited import),UA scarcity (ignore or 300 MW import at high price),"ENTSO-E UA/MD import limit ~1.7-2.1 GW total in 2025, PL share small; optional"
+Kriegers Flak CGS (internal; missing in model),DE_LU,DK2,HVDC hybrid,400,400,400,DE0 62AC,Bentwisch,54.10,12.20,,yes,internal to model,"50Hertz/Energinet; add as DC link DK1 0AC-DE0 62AC p_nom 400"

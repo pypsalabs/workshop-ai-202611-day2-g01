@@ -1,0 +1,57 @@
+border,direction,model_capacity_mw,market_limit_median_mw,p10_mw,p90_mw,source,ratio_model_to_median
+AT-DE_LU,DE_LU>AT,7007.0,5397.0,5052.0,5797.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",1.0
+AT-DE_LU,AT>DE_LU,7007.0,4858.0,4212.0,5091.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",1.0
+BE-DE_LU,DE_LU>BE,1688.0,5284.0,3892.0,7557.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",0.0
+BE-DE_LU,BE>DE_LU,1688.0,4650.0,3335.0,5986.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",0.0
+CZ-DE_LU,DE_LU>CZ,4755.0,3144.0,2726.0,3943.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",2.0
+CZ-DE_LU,CZ>DE_LU,4755.0,5265.0,4159.0,6115.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",1.0
+DE_LU-FR,DE_LU>FR,4731.0,7124.0,5220.0,10970.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",1.0
+DE_LU-FR,FR>DE_LU,4731.0,3255.0,2726.0,4559.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",1.0
+DE_LU-NL,DE_LU>NL,9509.0,2766.0,1897.0,6044.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",3.0
+DE_LU-NL,NL>DE_LU,9509.0,5360.0,3943.0,7037.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",2.0
+DE_LU-PL,DE_LU>PL,4880.0,2764.0,2082.0,3170.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",2.0
+DE_LU-PL,PL>DE_LU,4880.0,3993.0,3311.0,4650.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",1.0
+AT-CZ,AT>CZ,3191.0,3728.0,2888.0,4883.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",1.0
+AT-CZ,CZ>AT,3191.0,4512.0,3557.0,5784.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",1.0
+BE-FR,BE>FR,4809.0,5768.0,4106.0,7803.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",1.0
+BE-FR,FR>BE,4809.0,4299.0,3123.0,5958.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",1.0
+BE-NL,BE>NL,4755.0,3177.0,2232.0,4699.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",2.0
+BE-NL,NL>BE,4755.0,4161.0,2821.0,5487.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",1.0
+CZ-PL,CZ>PL,3191.0,4130.0,3088.0,4759.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",1.0
+CZ-PL,PL>CZ,3191.0,2611.0,2292.0,3143.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",1.0
+AT-HU,AT>HU,0.0,3500.0,2876.0,4152.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",0.0
+AT-HU,HU>AT,0.0,3979.0,3126.0,4776.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",0.0
+AT-SI,AT>SI,0.0,2413.0,1862.0,2918.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",0.0
+AT-SI,SI>AT,0.0,3159.0,2396.0,3899.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",0.0
+CZ-SK,CZ>SK,0.0,3049.0,2492.0,3802.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",0.0
+CZ-SK,SK>CZ,0.0,4061.0,3262.0,4809.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",0.0
+PL-SK,PL>SK,0.0,2603.0,2098.0,2995.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",0.0
+PL-SK,SK>PL,0.0,4022.0,3191.0,4905.0,"JAO Core maxBEX 2025 (hourly, ex ante); unilateral max, not simultaneous",0.0
+CH-DE_LU,CH>DE_LU,13951.0,4000.0,2380.0,4000.0,"Swissgrid D-2/monthly NTC 2026 (proxy for 2025): CH>DE 4000, reduced to 2380/1250 on some days",3.0
+CH-DE_LU,DE_LU>CH,13951.0,800.0,600.0,900.0,Swissgrid D-2/monthly NTC 2026 (proxy for 2025): DE>CH 800 (600-950),17.0
+CH-FR,CH>FR,7945.0,1300.0,900.0,1300.0,Swissgrid D-2/monthly NTC 2026 (proxy),6.0
+CH-FR,FR>CH,7945.0,3000.0,2227.0,3200.0,Swissgrid D-2/monthly NTC 2026 (proxy),3.0
+AT-CH,AT>CH,3066.0,700.0,436.0,1200.0,Swissgrid D-2/monthly NTC 2026 (proxy),4.0
+AT-CH,CH>AT,3066.0,1200.0,636.0,1200.0,Swissgrid D-2/monthly NTC 2026 (proxy),3.0
+DE_LU-DK1,DK1>DE_LU,5005.0,2000.0,1300.0,2500.0,"estimate: min. guaranteed 1300 MW (EC AT.40461), max commercial 2500 MW in 2025 (DEA; 3500 from 2026); hourly NTC on ENTSO-E TP",2.0
+DE_LU-DK1,DE_LU>DK1,5005.0,2000.0,1300.0,2500.0,"estimate, as above",2.0
+DE_LU-DK2,DK2>DE_LU,600.0,585.0,400.0,985.0,"Kontek 600 MW (NTC ~585) + Kriegers Flak CGS 400 MW (hybrid, reduced by offshore wind); model lacks KF CGS",1.0
+DE_LU-DK2,DE_LU>DK2,600.0,585.0,400.0,985.0,as above,1.0
+DK1-NL,DK1>NL,700.0,700.0,700.0,700.0,COBRAcable 700 MW rating,1.0
+DK1-NL,NL>DK1,700.0,700.0,700.0,700.0,COBRAcable 700 MW rating,1.0
+DK1-DK2,DK1>DK2,600.0,590.0,590.0,600.0,Great Belt HVDC 600 MW rating,1.0
+DK1-DK2,DK2>DK1,600.0,590.0,590.0,600.0,Great Belt HVDC 600 MW rating,1.0
+netpos_DE,DE total Core export,,14356.0,11701.0,17741.0,JAO Core maxNetPos 2025 (ex ante); limit on the sum over Core borders,
+netpos_DE,DE total Core import,,15796.0,13464.0,17882.0,JAO Core maxNetPos 2025 (ex ante); limit on the sum over Core borders,
+netpos_AT,AT total Core export,,5370.0,4713.0,7055.0,JAO Core maxNetPos 2025 (ex ante); limit on the sum over Core borders,
+netpos_AT,AT total Core import,,6680.0,5588.0,8207.0,JAO Core maxNetPos 2025 (ex ante); limit on the sum over Core borders,
+netpos_BE,BE total Core export,,7328.0,5856.0,9695.0,JAO Core maxNetPos 2025 (ex ante); limit on the sum over Core borders,
+netpos_BE,BE total Core import,,7595.0,6114.0,9618.0,JAO Core maxNetPos 2025 (ex ante); limit on the sum over Core borders,
+netpos_CZ,CZ total Core export,,9140.0,7690.0,10216.0,JAO Core maxNetPos 2025 (ex ante); limit on the sum over Core borders,
+netpos_CZ,CZ total Core import,,7108.0,6053.0,8121.0,JAO Core maxNetPos 2025 (ex ante); limit on the sum over Core borders,
+netpos_FR,FR total Core export,,5308.0,3807.0,7019.0,JAO Core maxNetPos 2025 (ex ante); limit on the sum over Core borders,
+netpos_FR,FR total Core import,,11592.0,8470.0,14504.0,JAO Core maxNetPos 2025 (ex ante); limit on the sum over Core borders,
+netpos_NL,NL total Core export,,6221.0,4602.0,8126.0,JAO Core maxNetPos 2025 (ex ante); limit on the sum over Core borders,
+netpos_NL,NL total Core import,,4464.0,2841.0,7098.0,JAO Core maxNetPos 2025 (ex ante); limit on the sum over Core borders,
+netpos_PL,PL total Core export,,5401.0,4472.0,5957.0,JAO Core maxNetPos 2025 (ex ante); limit on the sum over Core borders,
+netpos_PL,PL total Core import,,6005.0,5139.0,6753.0,JAO Core maxNetPos 2025 (ex ante); limit on the sum over Core borders,

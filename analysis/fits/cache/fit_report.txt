@@ -1,0 +1,144 @@
+hours: total 8760, valid (no Sep, data present) 8040, fit set (price>0, TSO RES curtailment < 200 MW) 4615
+  dropped by price<=0: 580, by curtailment: 2845
+
+== timing (UTC alignment): correlation model vs measured CF, model shifted by lag h ==
+  onwind   -3:0.9217 -2:0.9396 -1:0.9504 +0:0.9517 +1:0.9428 +2:0.9255 +3:0.9024  -> best lag +0 h
+  offwind  -3:0.7683 -2:0.7701 -1:0.7663 +0:0.7562 +1:0.7400 +2:0.7182 +3:0.6924  -> best lag -2 h
+  solar    -3:0.6782 -2:0.8458 -1:0.9566 +0:0.9856 +1:0.9248 +2:0.7894 +3:0.6058  -> best lag +0 h
+  solar diurnal centroid UTC, month 3: model 11.12 h, measured 10.95 h
+  solar diurnal centroid UTC, month 6: model 11.01 h, measured 10.74 h
+  solar diurnal centroid UTC, month 12: model 10.74 h, measured 10.76 h
+
+== WIND ==
+
+-- onwind: mean CF model 0.119 measured 0.124 (fit set); all valid hours: model 0.183 measured 0.182, measured+TSO curtailment 0.188
+  [filtered] n=4615 curve: 0.05->0.057 0.10->0.114 0.20->0.207 0.30->0.288 0.40->0.350 0.50->0.409 0.60->0.439 0.70->0.473 0.80->0.518 0.90->0.563
+    on fit set (measured, no TSO curtailment): n= 4615 bias=-0.0000 (-0.00 GW) MAE=0.0187 (1.22 GW) RMSE=0.0264 r=0.954 mean ratio=1.000
+    energy check, all valid hours: mapped availability 11.24 GW, measured 11.94 GW, measured+TSO curt. 12.33 GW -> room left for DSO+market curtailment -1.09 GW (-9.7 %)
+  [plus_tso] n=7460 curve: 0.05->0.060 0.10->0.118 0.20->0.224 0.30->0.323 0.40->0.397 0.50->0.453 0.60->0.512 0.70->0.573 0.80->0.626 0.90->0.698
+    on fit set (measured, no TSO curtailment): n= 4615 bias=+0.0089 (+0.58 GW) MAE=0.0214 (1.40 GW) RMSE=0.0321 r=0.952 mean ratio=1.072
+    energy check, all valid hours: mapped availability 12.40 GW, measured 11.94 GW, measured+TSO curt. 12.33 GW -> room left for DSO+market curtailment +0.07 GW (+0.5 %)
+  raw model on fit set:  n= 4615 bias=-0.0050 (-0.33 GW) MAE=0.0238 (1.56 GW) RMSE=0.0363 r=0.939 mean ratio=0.959
+  cond. mean on fit set: n= 4615 bias=-0.0012 (-0.09 GW) MAE=0.0192 (1.26 GW) RMSE=0.0269 r=0.952 mean ratio=0.990
+  cond. mean curve:      0.05->0.060 0.10->0.113 0.20->0.202 0.30->0.271 0.40->0.346 0.50->0.353 0.60->0.353 0.70->0.353 0.80->0.353 0.90->0.353
+  quantiles fit set obs / raw / mapped (p50,p90,p99): [0.103 0.239 0.414] / [0.091 0.24  0.509] / [0.103 0.239 0.414]
+  sensitivity of the 'filtered' curve to the hour selection (mapped CF at model 0.2/0.4/0.6/0.8):
+    rd<50,p>0            n= 4173 0.206 0.347 0.453 0.550
+    rd<200,p>0 (used)    n= 4615 0.207 0.350 0.439 0.518
+    rd<1000,p>0          n= 6005 0.213 0.361 0.452 0.544
+    no rd filter,p>0     n= 7460 0.220 0.381 0.483 0.595
+    no filter            n= 8040 0.219 0.378 0.480 0.578
+  leave-one-month-out (fit on the other months, evaluate on month m; fit-set hours, measured):
+    m= 1 n= 372  raw MAE 2.39 GW bias +1.63 GW | LOO-mapped MAE 1.66 GW bias +1.26 GW
+    m= 2 n= 427  raw MAE 1.23 GW bias -0.50 GW | LOO-mapped MAE 1.07 GW bias +0.01 GW
+    m= 3 n= 487  raw MAE 1.35 GW bias -0.57 GW | LOO-mapped MAE 1.12 GW bias -0.06 GW
+    m= 4 n= 494  raw MAE 1.40 GW bias -0.48 GW | LOO-mapped MAE 1.12 GW bias -0.19 GW
+    m= 5 n= 463  raw MAE 1.72 GW bias -0.42 GW | LOO-mapped MAE 1.37 GW bias -0.00 GW
+    m= 6 n= 363  raw MAE 1.47 GW bias -0.70 GW | LOO-mapped MAE 1.20 GW bias -0.29 GW
+    m= 7 n= 525  raw MAE 1.18 GW bias -0.07 GW | LOO-mapped MAE 1.26 GW bias +0.63 GW
+    m= 8 n= 478  raw MAE 1.47 GW bias -1.21 GW | LOO-mapped MAE 1.20 GW bias -0.61 GW
+    m=10 n= 271  raw MAE 1.45 GW bias -0.78 GW | LOO-mapped MAE 1.12 GW bias -0.27 GW
+    m=11 n= 369  raw MAE 1.43 GW bias -0.57 GW | LOO-mapped MAE 1.25 GW bias -0.10 GW
+    m=12 n= 366  raw MAE 2.36 GW bias +0.22 GW | LOO-mapped MAE 1.42 GW bias -0.58 GW
+    [filtered] pooled LOO MAE: raw 1.56 GW -> mapped 1.25 GW
+    [plus_tso] pooled LOO MAE: raw 1.56 GW -> mapped 1.42 GW
+
+-- offwind: mean CF model 0.338 measured 0.229 (fit set); all valid hours: model 0.476 measured 0.318, measured+TSO curtailment 0.344
+  [filtered] n=4615 curve: 0.05->0.030 0.10->0.065 0.20->0.126 0.30->0.189 0.40->0.254 0.50->0.320 0.60->0.413 0.70->0.513 0.80->0.613 0.90->0.857
+    on fit set (measured, no TSO curtailment): n= 4615 bias=+0.0001 (+0.00 GW) MAE=0.1001 (0.93 GW) RMSE=0.1327 r=0.715 mean ratio=1.001
+    energy check, all valid hours: mapped availability 3.34 GW, measured 2.94 GW, measured+TSO curt. 3.18 GW -> room left for DSO+market curtailment +0.16 GW (+4.9 %)
+  [plus_tso] n=7460 curve: 0.05->0.032 0.10->0.067 0.20->0.126 0.30->0.190 0.40->0.260 0.50->0.333 0.60->0.428 0.70->0.518 0.80->0.604 0.90->0.809
+    on fit set (measured, no TSO curtailment): n= 4615 bias=+0.0026 (+0.02 GW) MAE=0.1000 (0.92 GW) RMSE=0.1327 r=0.712 mean ratio=1.011
+    energy check, all valid hours: mapped availability 3.26 GW, measured 2.94 GW, measured+TSO curt. 3.18 GW -> room left for DSO+market curtailment +0.08 GW (+2.4 %)
+  raw model on fit set:  n= 4615 bias=+0.1089 (+1.01 GW) MAE=0.1468 (1.36 GW) RMSE=0.1963 r=0.713 mean ratio=1.476
+  cond. mean on fit set: n= 4615 bias=+0.0009 (+0.01 GW) MAE=0.0946 (0.87 GW) RMSE=0.1210 r=0.725 mean ratio=1.004
+  cond. mean curve:      0.05->0.069 0.10->0.112 0.20->0.160 0.30->0.213 0.40->0.286 0.50->0.305 0.60->0.340 0.70->0.413 0.80->0.487 0.90->0.648
+  quantiles fit set obs / raw / mapped (p50,p90,p99): [0.185 0.494 0.707] / [0.294 0.681 0.86 ] / [0.185 0.494 0.707]
+  sensitivity of the 'filtered' curve to the hour selection (mapped CF at model 0.2/0.4/0.6/0.8):
+    rd<50,p>0            n= 4173 0.125 0.251 0.406 0.601
+    rd<200,p>0 (used)    n= 4615 0.126 0.254 0.413 0.613
+    rd<1000,p>0          n= 6005 0.125 0.260 0.428 0.619
+    no rd filter,p>0     n= 7460 0.123 0.251 0.402 0.555
+    no filter            n= 8040 0.116 0.238 0.378 0.540
+  leave-one-month-out (fit on the other months, evaluate on month m; fit-set hours, measured):
+    m= 1 n= 372  raw MAE 1.65 GW bias +1.21 GW | LOO-mapped MAE 1.28 GW bias +0.13 GW
+    m= 2 n= 427  raw MAE 1.13 GW bias +0.64 GW | LOO-mapped MAE 0.87 GW bias -0.20 GW
+    m= 3 n= 487  raw MAE 1.20 GW bias +0.84 GW | LOO-mapped MAE 0.78 GW bias -0.05 GW
+    m= 4 n= 494  raw MAE 1.18 GW bias +1.07 GW | LOO-mapped MAE 0.71 GW bias +0.25 GW
+    m= 5 n= 463  raw MAE 1.50 GW bias +1.31 GW | LOO-mapped MAE 0.88 GW bias +0.16 GW
+    m= 6 n= 363  raw MAE 2.03 GW bias +1.81 GW | LOO-mapped MAE 1.22 GW bias +0.64 GW
+    m= 7 n= 525  raw MAE 1.28 GW bias +1.03 GW | LOO-mapped MAE 0.82 GW bias +0.10 GW
+    m= 8 n= 478  raw MAE 1.31 GW bias +0.94 GW | LOO-mapped MAE 0.93 GW bias -0.09 GW
+    m=10 n= 271  raw MAE 1.20 GW bias +0.62 GW | LOO-mapped MAE 0.92 GW bias -0.37 GW
+    m=11 n= 369  raw MAE 1.31 GW bias +0.70 GW | LOO-mapped MAE 1.10 GW bias -0.32 GW
+    m=12 n= 366  raw MAE 1.22 GW bias +0.82 GW | LOO-mapped MAE 0.94 GW bias -0.41 GW
+    [filtered] pooled LOO MAE: raw 1.36 GW -> mapped 0.93 GW
+    [plus_tso] pooled LOO MAE: raw 1.36 GW -> mapped 0.93 GW
+recommended curves written: {'onwind': 'plus_tso', 'offwind': 'plus_tso'}
+
+== SOLAR ==
+solar fit hours (fit set and daylight): 1814
+  mean CF (DC) on fit hours: model 0.204, measured public 0.121
+  MaStR fleet DC/AC (Energy-Charts Solar DC / Solar AC): 1.093 -> AC limit in DC units 0.915
+  raw                          a=1.0000 cap=1.0000  n= 1814 bias=+0.0830 (+8.98 GW) MAE=0.0867 (9.38 GW) RMSE=0.1089 r=0.950 mean ratio=1.686
+  scale only                   a=0.5833 cap=1.0000  n= 1814 bias=-0.0020 (-0.21 GW) MAE=0.0210 (2.28 GW) RMSE=0.0280 r=0.950 mean ratio=0.983
+  scale + MaStR AC cap 0.915   a=0.5833 cap=0.9152  n= 1814 bias=-0.0020 (-0.21 GW) MAE=0.0210 (2.28 GW) RMSE=0.0280 r=0.950 mean ratio=0.983
+  scale + fitted cap           a=0.5832 cap=0.8036  n= 1814 bias=-0.0020 (-0.21 GW) MAE=0.0210 (2.28 GW) RMSE=0.0280 r=0.950 mean ratio=0.983
+  measured/model by model CF bin: (0.0, 0.05]:1.131 (0.05, 0.1]:0.607 (0.1, 0.2]:0.573 (0.2, 0.3]:0.588 (0.3, 0.4]:0.588 (0.4, 0.5]:0.579 (0.5, 0.6]:0.585 (0.6, 0.7]:0.560 (0.7, 0.8]:0.587
+  max fleet CF: model 0.801, measured 0.459; p99 on fit hours model 0.577 measured 0.344
+  measured/model mean by month (fit hours): 1:0.465 2:0.494 3:0.561 4:0.633 5:0.676 6:0.709 7:0.659 8:0.627 10:0.579 11:0.431 12:0.348
+  leave-one-month-out (scale+cap refit on the other months):
+    m= 1 n= 116 a=0.587 cap=0.570  raw MAE 8.00 GW bias +8.00 | LOO MAE 2.04 GW bias +1.83 GW
+    m= 2 n= 173 a=0.593 cap=0.563  raw MAE 10.66 GW bias +10.61 | LOO MAE 2.58 GW bias +2.08 GW
+    m= 3 n= 192 a=0.589 cap=0.536  raw MAE 11.77 GW bias +11.46 | LOO MAE 2.12 GW bias +0.73 GW
+    m= 4 n= 193 a=0.578 cap=0.534  raw MAE 9.85 GW bias +9.33 | LOO MAE 1.92 GW bias -1.39 GW
+    m= 5 n= 202 a=0.571 cap=1.136  raw MAE 9.42 GW bias +8.51 | LOO MAE 2.85 GW bias -2.78 GW
+    m= 6 n= 166 a=0.576 cap=1.140  raw MAE 7.08 GW bias +5.87 | LOO MAE 2.69 GW bias -2.68 GW
+    m= 7 n= 273 a=0.573 cap=0.817  raw MAE 7.79 GW bias +7.58 | LOO MAE 2.00 GW bias -1.91 GW
+    m= 8 n= 169 a=0.581 cap=1.138  raw MAE 8.68 GW bias +8.06 | LOO MAE 1.79 GW bias -0.99 GW
+    m=10 n= 105 a=0.585 cap=1.098  raw MAE 9.36 GW bias +9.25 | LOO MAE 2.19 GW bias +0.13 GW
+    m=11 n= 127 a=0.590 cap=0.536  raw MAE 10.01 GW bias +10.01 | LOO MAE 2.87 GW bias +2.79 GW
+    m=12 n=  98 a=0.591 cap=0.800  raw MAE 11.75 GW bias +11.75 | LOO MAE 4.38 GW bias +4.38 GW
+    pooled LOO MAE: raw 9.38 GW -> mapped 2.40 GW
+  energy check, all valid hours: mapped 7.89 GW, raw 13.52 GW, measured public 7.95 GW
+
+== LOAD / SELF-CONSUMPTION ==
+  public_power 'Load': mean 53.40 GW, model DE load 53.38 GW, ratio model/EC 1.000, r=0.999
+  public_power 'Residual load': mean 30.56 GW, model DE load 53.38 GW, ratio model/EC 1.747, r=0.426
+  public_power 'Renewable share of load': mean 0.06 GW, model DE load 53.38 GW, ratio model/EC 961.637, r=-0.116
+  total_power 'Load (incl. self-consumption)': mean 56.71 GW
+  total_power 'Residual load': mean 31.61 GW
+  total_power 'Renewable share of load': mean 0.06 GW
+  Solar: public 7.95 GW, total 10.21 GW, ratio 1.284
+  Wind onshore: public 11.94 GW, total 11.94 GW, ratio 1.000
+  Wind offshore: public 2.94 GW, total 2.94 GW, ratio 1.000
+  model load - EC load: mean -0.02 GW; slope vs measured public solar +0.003 GW/GW (a load incl. PV self-consumption would show a positive slope)
+    May-Jul 03 UTC: model 42.31 GW, EC load 42.31 GW
+    May-Jul 12 UTC: model 52.24 GW, EC load 52.24 GW
+    May-Jul 19 UTC: model 50.26 GW, EC load 50.26 GW
+  public net generation sum mean 136.78 GW
+
+== SOLAR, seasonal scale (fit_solar_season.py) ==
+fit hours: 1814
+  measured public / model, by month: 1:0.465 2:0.494 3:0.561 4:0.633 5:0.676 6:0.709 7:0.659 8:0.627 10:0.579 11:0.431 12:0.348
+  measured total incl. self-consumption / model, by month: 1:0.768 2:0.700 3:0.710 4:0.788 5:0.829 6:0.867 7:0.819 8:0.773 10:0.803 11:0.655 12:0.592
+  seasonal scale         params [0.5512 0.1252]  fit set: MAE 1.61 GW bias -0.33 GW r=0.976
+  seasonal scale + cap   params [0.5512 0.1252 0.516 ]  fit set: MAE 1.61 GW bias -0.33 GW r=0.976
+  scale: winter solstice 0.426, equinox 0.551, summer solstice 0.676; mid-Sep (doy 260) 0.558
+  same fit against TOTAL solar: a=0.730 b=0.082 -> winter 0.648 summer 0.812
+  leave-one-month-out (seasonal scale, no cap):
+    m= 1 n= 116 a=0.550 b=0.127 | const-scale MAE 2.04 GW bias +1.83 GW r=0.962 | seasonal MAE 0.98 GW bias -0.37 GW r=0.963
+    m= 2 n= 173 a=0.550 b=0.127 | const-scale MAE 2.58 GW bias +2.08 GW r=0.962 | seasonal MAE 1.51 GW bias -0.32 GW r=0.966
+    m= 3 n= 192 a=0.550 b=0.126 | const-scale MAE 2.12 GW bias +0.73 GW r=0.967 | seasonal MAE 1.85 GW bias -0.54 GW r=0.968
+    m= 4 n= 193 a=0.549 b=0.124 | const-scale MAE 1.92 GW bias -1.39 GW r=0.982 | seasonal MAE 1.75 GW bias -0.92 GW r=0.983
+    m= 5 n= 202 a=0.551 b=0.124 | const-scale MAE 2.85 GW bias -2.78 GW r=0.978 | seasonal MAE 1.74 GW bias -0.71 GW r=0.979
+    m= 6 n= 166 a=0.552 b=0.127 | const-scale MAE 2.69 GW bias -2.68 GW r=0.979 | seasonal MAE 1.96 GW bias -0.65 GW r=0.979
+    m= 7 n= 273 a=0.553 b=0.129 | const-scale MAE 2.00 GW bias -1.91 GW r=0.986 | seasonal MAE 1.27 GW bias +0.20 GW r=0.986
+    m= 8 n= 169 a=0.552 b=0.126 | const-scale MAE 1.79 GW bias -0.99 GW r=0.975 | seasonal MAE 1.75 GW bias -0.14 GW r=0.973
+    m=10 n= 105 a=0.547 b=0.130 | const-scale MAE 2.19 GW bias +0.13 GW r=0.963 | seasonal MAE 2.23 GW bias -1.75 GW r=0.964
+    m=11 n= 127 a=0.554 b=0.121 | const-scale MAE 2.87 GW bias +2.79 GW r=0.959 | seasonal MAE 1.24 GW bias +0.44 GW r=0.961
+    m=12 n=  98 a=0.557 b=0.115 | const-scale MAE 4.38 GW bias +4.38 GW r=0.962 | seasonal MAE 1.88 GW bias +1.72 GW r=0.962
+    pooled LOO MAE: raw 9.38 GW, constant scale 2.40 GW, seasonal scale 1.63 GW
+  energy check, all valid hours (Jan-Aug, Oct-Dec): mapped availability 8.02 GW vs measured public 7.95 GW (after DSO, TSO and market curtailment) -> room for curtailment +0.06 GW; TSO RES curtailment total 0.63 GW (all techs)
+    month 1: mapped 1.96 GW, measured public 2.08 GW
+    month 6: mapped 14.61 GW, measured public 13.94 GW

@@ -1,0 +1,173 @@
+parameter,carrier,value,unit,applies_to,source
+fuel_cost,lignite,3.0,EUR/MWh_th,all of 2025; sensitivity 1.5-4,"BNetzA Systemanalyse 2025, Tab. 2 (Braunkohle 3.00 EUR/MWh_th): https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Netzreserve/DL/Netzreservebedarf_2025.pdf"
+fuel_cost_low,lignite,1.5,EUR/MWh_th,sensitivity (short-run mine marginal cost),"physical rationale: mine costs are largely fixed; only variable mining/transport (diesel, power for conveyors) is marginal"
+efficiency,lignite,0.43,MWh_el/MWh_th,"BoA units: Neurath F/G (2012), Niederaussem K (2002), Boxberg R 0.437",Neurath: https://de.wikipedia.org/wiki/Kraftwerk_Neurath ; OPSD: https://data.open-power-system-data.org/conventional_power_plants/2020-10-01/conventional_power_plants_DE.csv (efficiency_data)
+efficiency,lignite,0.41,MWh_el/MWh_th,"1995-2000 units: Schwarze Pumpe A/B, Lippendorf R/S (0.41-0.42), Boxberg Q 0.423, Schkopau 0.40",OPSD efficiency_data: https://data.open-power-system-data.org/conventional_power_plants/2020-10-01/conventional_power_plants_DE.csv (efficiency_data)
+efficiency,lignite,0.355,MWh_el/MWh_th,"500/600 MW class 1974-1985: Jaenschwalde A-D 0.36, Boxberg N/P 0.35, Weisweiler G/H 0.36, Niederaussem G/H 0.355","OPSD efficiency_data; vintage regression eff=-4.041+0.00223*year (OPSD, n=33)"
+efficiency_fleet_mean,lignite,0.394,MWh_el/MWh_th,"capacity-weighted, 14.7 GW market fleet 2025",thermal_units_de.csv
+min_stable_load_unit,lignite,0.45,p.u. of unit p_nom,"single unit, typical existing (state of the art 0.35-0.50, older up to 0.60)",https://www.agora-energiewende.de/fileadmin/Projekte/2017/Flexibility_in_thermal_plants/115_flexibility-report-WEB.pdf
+fleet_floor_observed_min,lignite,1.9,GW,lowest hourly output 2025 (Jun/Oct); Jan 3.1,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+p_min_pu_suggested,lignite,0.18,p.u. of market p_nom,"fleet-level LP floor (about 2.6 GW of 14.7); winter 0.20, summer 0.15",derived from monthly p05 of observed output (README table)
+p_nom_market_2025,lignite,14.7,GW,market fleet 2025 (no lignite in Sicherheitsbereitschaft in 2025),"BNetzA Systemanalyse 2025 Tab. 1 (14,700 MW) https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Netzreserve/DL/Netzreservebedarf_2025.pdf ; KWL https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Erzeugungskapazitaeten/Kraftwerksliste/_DL/Kraftwerksliste_CSV.csv (Datenstand 05.11.2026)"
+sicherheitsbereitschaft_2025,lignite,0.0,GW,"Jaenschwalde E/F, Niederaussem E/F, Neurath C closed 31 Mar 2024; Jaenschwalde A enters only after 31 Dec 2025",https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Downloads/S-T/stilllegungspfad-braunkohle.pdf ; https://taz.de/Braunkohlebloecke-vor-Stilllegung/!5999884/
+fuel_cost_formula,coal,API2_eur_mwh_th + transport_adder,EUR/MWh_th,"daily, from fuel_prices_by_delivery_day.csv",analysis/fetch/fetch_fuel.py (1 t API2 = 6000 kcal/kg NAR = 6.978 MWh_th)
+api2_conversion,coal,6.978,MWh_th/t,"API2 CIF ARA, 6000 kcal/kg NAR",analysis/fetch/fetch_fuel.py (1 t API2 = 6000 kcal/kg NAR = 6.978 MWh_th)
+transport_adder_fleet,coal,1.6,EUR/MWh_th,capacity-weighted market fleet (about 11 EUR/t),Prognos for BNetzA: ARA-to-plant transport+handling 7-16 EUR/t (price base 2000); low-water study about 10 EUR/t (2018): https://www.bundesnetzagentur.de/DE/Beschlusskammern/1_GZ/BK6-GZ/_bis_2010/2006/BK6-06-074/BK6-06074_StellungnahmeELBDPrognosStuId9104pdf.pdf ; https://www.researchgate.net/publication/344448970
+transport_adder,coal,0.5,EUR/MWh_th,"sea/estuary sites: Wilhelmshaven, Rostock, Hamburg (Tiefstack, Wedel), Flensburg",https://www.bundesnetzagentur.de/DE/Beschlusskammern/1_GZ/BK6-GZ/_bis_2010/2006/BK6-06-074/BK6-06074_StellungnahmeELBDPrognosStuId9104pdf.pdf ; https://www.researchgate.net/publication/344448970
+transport_adder,coal,1.3,EUR/MWh_th,"Lower Rhine/Ruhr canals: Walsum, Datteln, Luenen, Krefeld",https://www.bundesnetzagentur.de/DE/Beschlusskammern/1_GZ/BK6-GZ/_bis_2010/2006/BK6-06-074/BK6-06074_StellungnahmeELBDPrognosStuId9104pdf.pdf ; https://www.researchgate.net/publication/344448970
+transport_adder,coal,2.0,EUR/MWh_th,"Upper Rhine/Main/Hannover: Mannheim, Karlsruhe, Frankfurt, Offenbach, GKH",https://www.bundesnetzagentur.de/DE/Beschlusskammern/1_GZ/BK6-GZ/_bis_2010/2006/BK6-06-074/BK6-06074_StellungnahmeELBDPrognosStuId9104pdf.pdf ; https://www.researchgate.net/publication/344448970
+transport_adder,coal,2.5,EUR/MWh_th,"Neckar, Saar, Berlin, Bavaria: Heilbronn, Altbach, Reuter West, Moabit",https://www.bundesnetzagentur.de/DE/Beschlusskammern/1_GZ/BK6-GZ/_bis_2010/2006/BK6-06-074/BK6-06074_StellungnahmeELBDPrognosStuId9104pdf.pdf ; https://www.researchgate.net/publication/344448970
+efficiency,coal,0.46,MWh_el/MWh_th,"2013-2020 units: Datteln 4 0.45, GKM 9 0.464, RDK 8 0.46, Luenen 0.46, Wilhelmshaven 0.46, Walsum 10 0.45",https://de.wikipedia.org/wiki/Kraftwerk_Datteln ; https://implenia.com/de-de/referenzen/detail/ref/grosskraftwerk-mannheim-block-9/ ; OPSD
+efficiency,coal,0.43,MWh_el/MWh_th,"1994-2000 units: Rostock 0.432, Altbach HKW2 0.44",OPSD efficiency_data
+efficiency,coal,0.4,MWh_el/MWh_th,"1985-1993 CHP/condensing units: Heilbronn 7, Reuter West, GKH, Tiefstack, Frankfurt West","vintage regression eff=-3.688+0.00206*year (OPSD, n=32)"
+efficiency,coal,0.36,MWh_el/MWh_th,"pre-1975 units (Wedel, small industrial CHP)",OPSD efficiency_data
+efficiency_fleet_mean,coal,0.435,MWh_el/MWh_th,"capacity-weighted, 8.5 GW market fleet 2025",thermal_units_de.csv
+min_stable_load_unit,coal,0.35,p.u. of unit p_nom,single unit (state of the art 0.25-0.40),https://www.agora-energiewende.de/fileadmin/Projekte/2017/Flexibility_in_thermal_plants/115_flexibility-report-WEB.pdf
+p_nom_market_2025,coal,8.6,GW,"market fleet 2025 (BNetzA 8,621 MW; block list sums to 8.5 GW + small CHP)",BNetzA Systemanalyse 2025 Tab. 1: https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Netzreserve/DL/Netzreservebedarf_2025.pdf
+fuel_cost_formula,gas,TTF + storage_levy + network_adder,EUR/MWh_th,daily TTF from fuel_prices_by_delivery_day.csv,see rows below
+storage_levy,gas,2.99,EUR/MWh_th,"1 Jan - 30 Jun 2025 (Gasspeicherumlage, abolished 1 Jan 2026)",https://www.tradinghub.eu/de-de/Unternehmen/Newsroom/News/PgrID/1399/PageID/1/PID/1399/mcat/1406/evl/0/TagID/59/TagName/Gasspeicherumlage ; https://gwf-gas.de/maerkte-und-unternehmen/trade-hub-energy-gasspeicherumlage-ab-juli-2025-bei-289-emwh/
+storage_levy,gas,2.89,EUR/MWh_th,1 Jul - 31 Dec 2025,https://www.tradinghub.eu/de-de/Unternehmen/Newsroom/News/PgrID/1399/PageID/1/PID/1399/mcat/1406/evl/0/TagID/59/TagName/Gasspeicherumlage ; https://gwf-gas.de/maerkte-und-unternehmen/trade-hub-energy-gasspeicherumlage-ab-juli-2025-bei-289-emwh/
+network_adder,gas,1.0,EUR/MWh_th,"transmission exit capacity, short-term booking premium, balancing; range 0.5-2",physical/tariff rationale (README); power-generation gas is energy-tax exempt https://www.gesetze-im-internet.de/energiestg/__53.html
+efficiency,CCGT,0.58,MWh_el/MWh_th,"CCGT built 2008-2016 (Irsching 4/5 0.60, Herdecke 0.59, Knapsack II 0.59)",OPSD efficiency_data; regression eff=-7.338+0.00394*year (n=26)
+efficiency,CCGT,0.53,MWh_el/MWh_th,CCGT/CHP built 1995-2005,OPSD efficiency_data
+efficiency,CCGT,0.45,MWh_el/MWh_th,CHP/steam units before 1990 labelled CCGT in the model,OPSD regression (clip 0.40)
+efficiency,gas_steam,0.38,MWh_el/MWh_th,"gas steam units 1970s (mostly reserve/temporarily closed: Staudinger 4, Emden, Landesbergen, Gersteinwerk)","OPSD efficiency_data (Gersteinwerk 0.41, Staudinger 4 ppm 0.36)"
+efficiency,OCGT,0.3,MWh_el/MWh_th,heavy-duty GT >=50 MW built before 1990,physical rationale; OPSD Ahrensfelde 0.31
+efficiency,OCGT,0.36,MWh_el/MWh_th,heavy-duty GT >=50 MW 1990-2009 (0.38 from 2010),physical rationale (E-class simple cycle 34-38 %)
+efficiency,OCGT,0.4,MWh_el/MWh_th,gas engines / small units <50 MW,physical rationale (engine CHP 38-44 % electric)
+min_stable_load_unit,CCGT,0.4,p.u. of unit p_nom,single unit (0.30-0.50),https://www.agora-energiewende.de/fileadmin/Projekte/2017/Flexibility_in_thermal_plants/115_flexibility-report-WEB.pdf
+p_nom_market_2025,gas,27.8,GW,units >=10 MW in market (plus about 3-5 GW CHP <10 MW not in this figure),BNetzA Systemanalyse 2025 Tab. 1: https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Netzreserve/DL/Netzreservebedarf_2025.pdf
+netzreserve_2025,coal,6.7,GW,"GKM 7/8, RDK 7, Bergkamen A, Altbach HKW1, Heilbronn 5/6, Staudinger 5, Bexbach, Weiher 3, Fenne, Scholven B/C, Herne 4, Zolling",KWL status + BNetzA Netzreservebedarf 2025 Fig. 1: https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Erzeugungskapazitaeten/Kraftwerksliste/_DL/Kraftwerksliste_CSV.csv (Datenstand 05.11.2026)
+netzreserve_2025,gas,1.5,GW,"Staudinger 4, KMW 2, RDK 4S, Darmstadt GT11/12, Plattling, UPM Schongau",https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Erzeugungskapazitaeten/Kraftwerksliste/_DL/Kraftwerksliste_CSV.csv (Datenstand 05.11.2026)
+netzreserve_2025,oil,0.8,GW,"Ingolstadt 3/4, Marbach 3 GT",https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Erzeugungskapazitaeten/Kraftwerksliste/_DL/Kraftwerksliste_CSV.csv (Datenstand 05.11.2026)
+netzreserve_2025_total_domestic,all,8.8,GW,"available domestic Netzreserve capacity winter 2025/26 (8,777 MW); need confirmed 6,493 MW, of which 5,149 MW German",https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Netzreserve/DL/Netzreservebedarf_2025.pdf ; https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20250428_Netzreserve.html
+kapazitaetsreserve_2025,gas,1.5,GW,"Gersteinwerk F/G/K, Thyrow A-E, Ahrensfelde A-D, Landesbergen GT, Emden GT, Kirchlengern GT1; period to 30 Sep 2026",https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Erzeugungskapazitaeten/Kraftwerksliste/_DL/Kraftwerksliste_CSV.csv (Datenstand 05.11.2026) ; https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Netzreserve/DL/Netzreservebedarf_2025.pdf
+bnbm_2025,gas,1.0,GW,"besondere netztechnische Betriebsmittel: Biblis GT1-11, Leipheim, Irsching 6",https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Erzeugungskapazitaeten/Kraftwerksliste/_DL/Kraftwerksliste_CSV.csv (Datenstand 05.11.2026)
+bnbm_2025,oil,0.3,GW,Marbach 4,https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Erzeugungskapazitaeten/Kraftwerksliste/_DL/Kraftwerksliste_CSV.csv (Datenstand 05.11.2026)
+temporarily_closed_2025,gas,1.3,GW,"vorlaeufig stillgelegt: Emden DT, Landesbergen DT, Gersteinwerk I2 and others",https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Erzeugungskapazitaeten/Kraftwerksliste/_DL/Kraftwerksliste_CSV.csv (Datenstand 05.11.2026)
+sicherheitsbereitschaft_2025,lignite,0.0,GW,none in 2025,https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Downloads/S-T/stilllegungspfad-braunkohle.pdf ; https://taz.de/Braunkohlebloecke-vor-Stilllegung/!5999884/
+p_nom_market_2025,oil,1.65,GW,market oil units >=10 MW; model 3.6 GW contains emergency gensets (NEA),https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Netzreserve/DL/Netzreservebedarf_2025.pdf
+p_nom_market_2025,waste,1.88,GW,market waste units >=10 MW (model 3.13 GW),https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Netzreserve/DL/Netzreservebedarf_2025.pdf
+p_nom_market_2025,coal_derived_gas,2.0,GW,"Kuppelgas (steelworks), not a separate carrier in the model",https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Netzreserve/DL/Netzreservebedarf_2025.pdf
+forced_outage_rate,lignite,0.065,p.u.,non-usable unplanned (range 0.065-0.09),"https://www.amprion.net/Dokumente/Netzkennzahlen/Leistungsbilanz/Bericht-zur-Leistungsbilanz/leistungsbilanzbericht_2013_property_pdf_bereich_bmwi2012_sprache_de_rwb_true.pdf (Tab. 1, non-usable unplanned) ; ENTSO-E/UeNB 9 % per vgbe energy journal 8/2022"
+forced_outage_rate,coal,0.06,p.u.,non-usable unplanned (range 0.06-0.09),"https://www.amprion.net/Dokumente/Netzkennzahlen/Leistungsbilanz/Bericht-zur-Leistungsbilanz/leistungsbilanzbericht_2013_property_pdf_bereich_bmwi2012_sprache_de_rwb_true.pdf (Tab. 1, non-usable unplanned)"
+forced_outage_rate,gas,0.05,p.u.,range 0.05-0.07,vgbe energy journal 8/2022 (UeNB/ENTSO-E 7 %)
+energy_availability_annual,lignite/coal,0.83,p.u.,"Arbeitsverfuegbarkeit 0.80-0.85 (36 lignite, 49 coal units >200 MW, 2005-2016)","https://www.netzausbau.de/SharedDocs/Downloads/DE/Veranstaltungen/2018/SR19-30_WS/Vortrag_Then.pdf (VGB, Arbeitsverfuegbarkeit 2005-2016)"
+energy_availability_annual,gas,0.85,p.u.,0.80-0.90,"https://www.netzausbau.de/SharedDocs/Downloads/DE/Veranstaltungen/2018/SR19-30_WS/Vortrag_Then.pdf (VGB, Arbeitsverfuegbarkeit 2005-2016)"
+availability_p_max_pu,lignite,0.9,p.u.,"winter Dec-Feb (also Nov, Mar)",VGB/UeNB rates with revisions concentrated Apr-Oct; checked against observed monthly maxima (README)
+availability_p_max_pu,lignite,0.85,p.u.,"shoulder Apr, Oct",same
+availability_p_max_pu,lignite,0.78,p.u.,summer May-Sep,same
+availability_p_max_pu,coal,0.9,p.u.,"winter Dec-Feb (also Nov, Mar)",VGB/UeNB rates with revisions concentrated Apr-Oct; checked against observed monthly maxima (README)
+availability_p_max_pu,coal,0.85,p.u.,"shoulder Apr, Oct",same
+availability_p_max_pu,coal,0.8,p.u.,summer May-Sep,same
+availability_p_max_pu,CCGT,0.93,p.u.,"winter Dec-Feb (also Nov, Mar)",VGB/UeNB rates with revisions concentrated Apr-Oct; checked against observed monthly maxima (README)
+availability_p_max_pu,CCGT,0.88,p.u.,"shoulder Apr, Oct",same
+availability_p_max_pu,CCGT,0.85,p.u.,summer May-Sep,same
+availability_p_max_pu,OCGT,0.95,p.u.,"winter Dec-Feb (also Nov, Mar)",VGB/UeNB rates with revisions concentrated Apr-Oct; checked against observed monthly maxima (README)
+availability_p_max_pu,OCGT,0.9,p.u.,"shoulder Apr, Oct",same
+availability_p_max_pu,OCGT,0.88,p.u.,summer May-Sep,same
+must_run_floor_p05,lignite,3.5,GW,month 1,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,lignite,7.23,GW,month 2,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,lignite,3.98,GW,month 3,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,lignite,3.14,GW,month 4,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,lignite,2.62,GW,month 5,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,lignite,2.42,GW,month 6,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,lignite,3.58,GW,month 7,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,lignite,2.73,GW,month 8,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,lignite,3.46,GW,month 9 (Sep: 1-14 and 22-30 Sep only),"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,lignite,2.2,GW,month 10,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,lignite,4.94,GW,month 11,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,lignite,3.42,GW,month 12,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal,1.75,GW,month 1,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal,2.68,GW,month 2,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal,1.32,GW,month 3,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal,0.6,GW,month 4,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal,0.31,GW,month 5,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal,0.3,GW,month 6,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal,0.4,GW,month 7,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal,0.18,GW,month 8,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal,0.28,GW,month 9 (Sep: 1-14 and 22-30 Sep only),"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal,0.53,GW,month 10,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal,1.28,GW,month 11,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal,1.59,GW,month 12,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,gas,3.85,GW,month 1,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,gas,4.82,GW,month 2,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,gas,2.52,GW,month 3,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,gas,1.54,GW,month 4,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,gas,1.18,GW,month 5,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,gas,0.98,GW,month 6,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,gas,1.1,GW,month 7,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,gas,1.01,GW,month 8,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,gas,1.42,GW,month 9 (Sep: 1-14 and 22-30 Sep only),"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,gas,1.6,GW,month 10,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,gas,3.91,GW,month 11,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,gas,4.83,GW,month 12,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,waste,0.54,GW,month 1,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,waste,0.59,GW,month 2,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,waste,0.63,GW,month 3,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,waste,0.66,GW,month 4,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,waste,0.94,GW,month 5,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,waste,0.79,GW,month 6,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,waste,0.77,GW,month 7,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,waste,0.77,GW,month 8,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,waste,0.65,GW,month 9 (Sep: 1-14 and 22-30 Sep only),"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,waste,1.14,GW,month 10,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,waste,0.76,GW,month 11,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,waste,1.07,GW,month 12,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,oil,0.36,GW,month 1,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,oil,0.11,GW,month 2,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,oil,0.33,GW,month 3,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,oil,0.09,GW,month 4,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,oil,0.24,GW,month 5,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,oil,0.27,GW,month 6,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,oil,0.28,GW,month 7,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,oil,0.24,GW,month 8,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,oil,0.11,GW,month 9 (Sep: 1-14 and 22-30 Sep only),"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,oil,0.07,GW,month 10,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,oil,0.11,GW,month 11,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,oil,0.11,GW,month 12,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal_derived_gas,0.33,GW,month 1,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal_derived_gas,0.35,GW,month 2,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal_derived_gas,0.22,GW,month 3,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal_derived_gas,0.4,GW,month 4,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal_derived_gas,0.35,GW,month 5,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal_derived_gas,0.31,GW,month 6,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal_derived_gas,0.31,GW,month 7,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal_derived_gas,0.39,GW,month 8,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal_derived_gas,0.37,GW,month 9 (Sep: 1-14 and 22-30 Sep only),"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal_derived_gas,0.31,GW,month 10,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal_derived_gas,0.39,GW,month 11,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_floor_p05,coal_derived_gas,0.4,GW,month 12,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,biomass,4.46,GW,month 1; flat must-run (EEG fixed tariff),"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,waste,0.87,GW,month 1,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,biomass,4.55,GW,month 2; flat must-run (EEG fixed tariff),"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,waste,0.97,GW,month 2,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,biomass,4.34,GW,month 3; flat must-run (EEG fixed tariff),"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,waste,0.98,GW,month 3,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,biomass,4.16,GW,month 4; flat must-run (EEG fixed tariff),"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,waste,1.01,GW,month 4,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,biomass,3.97,GW,month 5; flat must-run (EEG fixed tariff),"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,waste,1.09,GW,month 5,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,biomass,3.83,GW,month 6; flat must-run (EEG fixed tariff),"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,waste,0.98,GW,month 6,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,biomass,3.64,GW,month 7; flat must-run (EEG fixed tariff),"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,waste,0.9,GW,month 7,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,biomass,3.78,GW,month 8; flat must-run (EEG fixed tariff),"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,waste,0.87,GW,month 8,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,biomass,3.93,GW,month 9; flat must-run (EEG fixed tariff) (Sep: excl. test week),"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,waste,0.82,GW,month 9,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,biomass,4.12,GW,month 10; flat must-run (EEG fixed tariff),"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,waste,1.3,GW,month 10,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,biomass,4.28,GW,month 11; flat must-run (EEG fixed tariff),"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,waste,1.26,GW,month 11,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,biomass,4.42,GW,month 12; flat must-run (EEG fixed tariff),"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_mean,waste,1.2,GW,month 12,"Energy-Charts: analysis/data/external/energy_charts/public_power_de.csv (Energy-Charts, public net generation 2025, test week excluded)"
+must_run_chp_gas_formula,gas,"1.0 + 0.25*max(0, 15 - T_daily_mean_DE)",GW,heat-led gas CHP floor vs. population-weighted daily mean temperature (degC),"fit to monthly p05 above (winter about 4-4.8 GW, summer about 1.0 GW)"
+must_run_chp_coal_formula,coal,"0.25 + 0.12*max(0, 15 - T_daily_mean_DE)",GW,heat-led hard-coal CHP floor,"fit to monthly p05 above (winter 1.6-2.7 GW, summer 0.2-0.4 GW)"
+marginal_cost_suggested,waste,0.0,EUR/MWh_el,waste plants are paid gate fees; output follows waste throughput,physical rationale; observed output flat 0.8-1.3 GW
+marginal_cost_suggested,biomass,0.0,EUR/MWh_el,EEG fixed-tariff / market-premium plants run regardless of price; use p_min_pu = p_max_pu = monthly mean / p_nom,Energy-Charts monthly mean above
+vom,lignite/coal,4.1,EUR/MWh_el,keep model value,model cost data: resources/de-backcast-2025/costs_2025_processed.csv (PyPSA technology-data)
+vom,CCGT/OCGT,5.7,EUR/MWh_el,keep model value (OCGT 6.0),resources/de-backcast-2025/costs_2025_processed.csv (PyPSA technology-data)
+co2_intensity,lignite,0.4069,t/MWh_th,"keep model value (UBA Rhineland 0.41, Lusatia 0.40, Central Germany 0.37)",resources/de-backcast-2025/costs_2025_processed.csv (PyPSA technology-data)
+co2_intensity,coal,0.3361,t/MWh_th,keep model value,resources/de-backcast-2025/costs_2025_processed.csv (PyPSA technology-data)
+co2_intensity,gas,0.198,t/MWh_th,keep model value,resources/de-backcast-2025/costs_2025_processed.csv (PyPSA technology-data)

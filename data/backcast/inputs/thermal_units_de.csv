@@ -1,0 +1,524 @@
+generator,carrier,bus,p_nom_model_mw,p_nom_market_2025_mw,p_nom_reserve_2025_mw,reserve_type,efficiency_model,efficiency_suggested,marginal_cost_model,coal_transport_adder_eur_mwh_th,oil_backup_genset_share,mean_build_year_ppm,units_2025,source
+DE0 0AC CCGT,CCGT,DE0 0AC,12.0,12.0,0.0,,0.57,0.423,106.7,,,1964.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 10AC CCGT,CCGT,DE0 10AC,283.9,283.9,0.0,,0.481,0.429,128.9,,,1971.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 11AC CCGT,CCGT,DE0 11AC,26.4,26.4,0.0,,0.487,0.566,126.8,,,2006.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 12AC CCGT,CCGT,DE0 12AC,152.4,152.4,0.0,,0.459,0.536,135.6,,,2001.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 13AC CCGT,CCGT,DE0 13AC,271.0,271.0,0.0,,0.528,0.553,118.1,,,2003.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 14AC CCGT,CCGT,DE0 14AC,1080.4,1080.4,0.0,,0.463,0.454,131.5,,,1978.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 15AC CCGT,CCGT,DE0 15AC,2993.3,2752.8,240.5,netzreserve,0.53,0.469,115.0,,,1981.0,KMW 2 DT27 Mainz-Wiesbaden 250 MW netzreserve,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 16AC CCGT,CCGT,DE0 16AC,61.4,61.4,0.0,,0.432,0.495,148.8,,,1989.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 17AC CCGT,CCGT,DE0 17AC,114.4,1.9,112.6,netzreserve,0.585,0.582,104.2,,,2010.0,Plattling GT+DT 117 MW netzreserve,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 18AC CCGT,CCGT,DE0 18AC,705.8,705.8,0.0,,0.574,0.45,109.6,,,1977.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 19AC CCGT,CCGT,DE0 19AC,9.3,9.3,0.0,,0.57,0.565,106.7,,,2006.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 1AC CCGT,CCGT,DE0 1AC,357.1,357.1,0.0,,0.534,0.531,113.6,,,1997.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 20AC CCGT,CCGT,DE0 20AC,12.0,12.0,0.0,,0.57,0.57,106.7,,,2007.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 21AC CCGT,CCGT,DE0 21AC,31.6,31.6,0.0,,0.57,0.514,106.7,,,1994.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 22AC CCGT,CCGT,DE0 22AC,161.8,161.8,0.0,,0.526,0.522,115.3,,,1995.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 23AC CCGT,CCGT,DE0 23AC,5.2,5.2,0.0,,0.57,0.582,106.7,,,2010.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 24AC CCGT,CCGT,DE0 24AC,1095.6,1095.6,0.0,,0.557,0.405,110.0,,,1958.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 25AC CCGT,CCGT,DE0 25AC,461.2,461.2,0.0,,0.417,0.43,145.3,,,1972.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 26AC CCGT,CCGT,DE0 26AC,150.5,150.5,0.0,,0.556,0.529,109.4,,,1997.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 27AC CCGT,CCGT,DE0 27AC,61.9,61.9,0.0,,0.535,0.44,113.4,,,1974.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 28AC CCGT,CCGT,DE0 28AC,475.7,475.7,0.0,,0.556,0.551,109.6,,,2004.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 29AC CCGT,CCGT,DE0 29AC,30.9,30.9,0.0,,0.457,0.539,135.1,,,1999.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 2AC CCGT,CCGT,DE0 2AC,27.2,27.2,0.0,,0.484,0.566,128.1,,,2006.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 30AC CCGT,CCGT,DE0 30AC,39.0,39.0,0.0,,0.429,0.527,143.2,,,1996.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 31AC CCGT,CCGT,DE0 31AC,280.9,280.9,0.0,,0.591,0.523,104.8,,,1995.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 32AC CCGT,CCGT,DE0 32AC,464.1,124.5,339.6,netzreserve,0.494,0.537,123.9,,,1999.0,RDK 4S (CCGT) 353 MW netzreserve,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 33AC CCGT,CCGT,DE0 33AC,413.9,413.9,0.0,,0.571,0.558,106.5,,,2004.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 34AC CCGT,CCGT,DE0 34AC,31.7,31.7,0.0,,0.494,0.511,129.0,,,1984.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 35AC CCGT,CCGT,DE0 35AC,203.4,203.4,0.0,,0.405,0.596,147.9,,,2017.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 36AC CCGT,CCGT,DE0 36AC,118.9,68.8,50.0,kapazitaetsreserve,0.423,0.507,149.0,,,1991.0,Emden GT (+DT temporarily closed) 52 MW kapazitaetsreserve,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 37AC CCGT,CCGT,DE0 37AC,122.0,122.0,0.0,,0.471,0.547,130.0,,,2001.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 38AC CCGT,CCGT,DE0 38AC,309.9,309.9,0.0,,0.534,0.555,114.0,,,2005.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 39AC CCGT,CCGT,DE0 39AC,757.8,199.7,558.1,netzreserve,0.387,0.46,156.9,,,1973.0,Staudinger 4 (gas steam) 580 MW netzreserve,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 3AC CCGT,CCGT,DE0 3AC,139.6,139.6,0.0,,0.577,0.574,105.5,,,2008.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 40AC CCGT,CCGT,DE0 40AC,133.7,133.7,0.0,,0.417,0.459,148.1,,,1979.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 41AC CCGT,CCGT,DE0 41AC,26.6,26.6,0.0,,0.446,0.549,137.0,,,2002.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 42AC CCGT,CCGT,DE0 42AC,3.6,3.6,0.0,,0.57,0.598,106.7,,,2016.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 43AC CCGT,CCGT,DE0 43AC,62.4,62.4,0.0,,0.57,0.516,106.7,,,1993.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 44AC CCGT,CCGT,DE0 44AC,16.9,16.9,0.0,,0.57,0.494,106.7,,,1988.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 45AC CCGT,CCGT,DE0 45AC,4002.5,4002.5,0.0,,0.548,0.522,111.7,,,1995.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 46AC CCGT,CCGT,DE0 46AC,297.8,297.8,0.0,,0.445,0.544,138.4,,,2003.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 48AC CCGT,CCGT,DE0 48AC,860.3,860.3,0.0,,0.576,0.569,105.7,,,2007.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 49AC CCGT,CCGT,DE0 49AC,316.7,316.7,0.0,,0.57,0.474,106.7,,,1978.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 4AC CCGT,CCGT,DE0 4AC,5.2,5.2,0.0,,0.57,0.592,106.7,,,2013.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 51AC CCGT,CCGT,DE0 51AC,201.7,201.7,0.0,,0.505,0.481,122.6,,,1983.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 52AC CCGT,CCGT,DE0 52AC,140.2,140.2,0.0,,0.522,0.555,119.1,,,2011.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 53AC CCGT,CCGT,DE0 53AC,105.3,105.3,0.0,,0.462,0.477,134.4,,,1948.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 54AC CCGT,CCGT,DE0 54AC,89.9,89.9,0.0,,0.379,0.519,157.5,,,1994.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 55AC CCGT,CCGT,DE0 55AC,1743.4,1454.8,288.7,bnbm,0.586,0.574,104.0,,,2008.0,Irsching 6 (bnBm) 300 MW bnbm,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 56AC CCGT,CCGT,DE0 56AC,95.8,95.8,0.0,,0.57,0.594,106.7,,,2020.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 57AC CCGT,CCGT,DE0 57AC,214.1,152.5,61.6,netzreserve,0.469,0.45,132.9,,,1973.0,UPM Schongau T4+T5 64 MW netzreserve,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 58AC CCGT,CCGT,DE0 58AC,23.8,23.8,0.0,,0.421,0.578,143.4,,,2009.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 59AC CCGT,CCGT,DE0 59AC,5.1,5.1,0.0,,0.57,0.6,106.7,,,2016.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 5AC CCGT,CCGT,DE0 5AC,329.9,329.9,0.0,,0.469,0.519,130.8,,,1994.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 60AC CCGT,CCGT,DE0 60AC,26.5,26.5,0.0,,0.435,0.497,142.6,,,1989.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 61AC CCGT,CCGT,DE0 61AC,134.3,134.3,0.0,,0.407,0.531,147.7,,,1997.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 62AC CCGT,CCGT,DE0 62AC,104.1,104.1,0.0,,0.522,0.526,116.0,,,1996.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 63AC CCGT,CCGT,DE0 63AC,109.8,109.8,0.0,,0.458,0.525,136.2,,,1996.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 64AC CCGT,CCGT,DE0 64AC,1293.0,1150.6,142.4,kapazitaetsreserve,0.546,0.546,112.9,,,2002.0,Ahrensfelde GT A-D 148 MW kapazitaetsreserve,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 65AC CCGT,CCGT,DE0 65AC,57.4,57.4,0.0,,0.515,0.472,120.8,,,1982.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 66AC CCGT,CCGT,DE0 66AC,59.9,59.9,0.0,,0.464,0.585,132.3,,,2013.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 67AC CCGT,CCGT,DE0 67AC,2.2,2.2,0.0,,0.57,0.589,106.7,,,2012.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 68AC CCGT,CCGT,DE0 68AC,16.1,16.1,0.0,,0.57,0.595,106.7,,,2018.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 69AC CCGT,CCGT,DE0 69AC,22.7,22.7,0.0,,0.57,0.599,106.7,,,2021.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 6AC CCGT,CCGT,DE0 6AC,1956.0,1956.0,0.0,,0.499,0.443,121.3,,,1975.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 70AC CCGT,CCGT,DE0 70AC,391.7,391.7,0.0,,0.537,0.469,114.7,,,1982.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 71AC CCGT,CCGT,DE0 71AC,23.5,23.5,0.0,,0.484,0.513,129.6,,,1993.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 72AC CCGT,CCGT,DE0 72AC,15.9,15.9,0.0,,0.57,0.461,106.7,,,1980.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 73AC CCGT,CCGT,DE0 73AC,7.6,7.6,0.0,,0.57,0.578,106.7,,,2009.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 74AC CCGT,CCGT,DE0 74AC,499.9,499.9,0.0,,0.551,0.562,111.7,,,2007.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 75AC CCGT,CCGT,DE0 75AC,242.3,242.3,0.0,,0.5,0.473,122.7,,,1982.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 76AC CCGT,CCGT,DE0 76AC,0.2,0.2,0.0,,0.57,0.6,106.7,,,2015.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 77AC CCGT,CCGT,DE0 77AC,97.7,97.7,0.0,,0.403,0.403,149.0,,,1964.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 78AC CCGT,CCGT,DE0 78AC,98.1,98.1,0.0,,0.558,0.488,109.7,,,1988.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 79AC CCGT,CCGT,DE0 79AC,15.1,15.1,0.0,,0.57,0.524,106.7,,,1995.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 7AC CCGT,CCGT,DE0 7AC,0.5,0.5,0.0,,0.57,0.591,106.7,,,2014.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 80AC CCGT,CCGT,DE0 80AC,72.9,72.9,0.0,,0.394,0.57,151.9,,,2007.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 81AC CCGT,CCGT,DE0 81AC,1456.7,1456.7,0.0,,0.569,0.496,107.8,,,1989.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 83AC CCGT,CCGT,DE0 83AC,2.1,2.1,0.0,,0.57,0.6,106.7,,,2019.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 84AC CCGT,CCGT,DE0 84AC,108.1,108.1,0.0,,0.57,0.559,106.7,,,2004.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 85AC CCGT,CCGT,DE0 85AC,155.7,155.7,0.0,,0.549,0.552,112.2,,,2001.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 86AC CCGT,CCGT,DE0 86AC,598.4,598.4,0.0,,0.562,0.597,108.5,,,2021.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 87AC CCGT,CCGT,DE0 87AC,1108.4,1108.4,0.0,,0.555,0.478,110.3,,,1984.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 89AC CCGT,CCGT,DE0 89AC,298.2,298.2,0.0,,0.539,0.498,113.1,,,1989.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 8AC CCGT,CCGT,DE0 8AC,4.1,4.1,0.0,,0.57,0.591,106.7,,,2016.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 90AC CCGT,CCGT,DE0 90AC,4.5,4.5,0.0,,0.57,0.562,106.7,,,2005.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 91AC CCGT,CCGT,DE0 91AC,0.6,0.6,0.0,,0.57,0.598,106.7,,,2015.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 92AC CCGT,CCGT,DE0 92AC,2.2,2.2,0.0,,0.57,0.574,106.7,,,2010.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 93AC CCGT,CCGT,DE0 93AC,9.8,9.8,0.0,,0.57,0.426,106.7,,,1963.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 94AC CCGT,CCGT,DE0 94AC,25.2,25.2,0.0,,0.435,0.551,141.1,,,2002.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 95AC CCGT,CCGT,DE0 95AC,205.2,205.2,0.0,,0.555,0.554,109.5,,,2005.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 96AC CCGT,CCGT,DE0 96AC,25.7,25.7,0.0,,0.479,0.545,129.4,,,2001.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 97AC CCGT,CCGT,DE0 97AC,11.5,11.5,0.0,,0.57,0.508,106.7,,,1992.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 98AC CCGT,CCGT,DE0 98AC,0.8,0.8,0.0,,0.57,0.598,106.7,,,2015.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 99AC CCGT,CCGT,DE0 99AC,201.3,201.3,0.0,,0.591,0.53,103.2,,,2000.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 9AC CCGT,CCGT,DE0 9AC,15.6,15.6,0.0,,0.57,0.577,106.7,,,2010.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 0AC OCGT,OCGT,DE0 0AC,33.6,33.6,0.0,,0.405,0.4,148.1,,,2018.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 10AC OCGT,OCGT,DE0 10AC,26.5,26.5,0.0,,0.405,0.4,148.1,,,2017.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 11AC OCGT,OCGT,DE0 11AC,34.6,34.6,0.0,,0.405,0.4,148.1,,,2015.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 12AC OCGT,OCGT,DE0 12AC,47.1,47.1,0.0,,0.405,0.4,148.1,,,2013.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 13AC OCGT,OCGT,DE0 13AC,5.5,5.5,0.0,,0.405,0.4,148.1,,,2016.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 14AC OCGT,OCGT,DE0 14AC,56.5,56.5,0.0,,0.405,0.4,148.1,,,2015.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 15AC OCGT,OCGT,DE0 15AC,251.3,161.8,89.5,netzreserve,0.408,0.385,147.0,,,2014.0,GTKW Darmstadt GT11+GT12 93 MW netzreserve,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 16AC OCGT,OCGT,DE0 16AC,13.6,13.6,0.0,,0.405,0.4,148.1,,,2007.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 17AC OCGT,OCGT,DE0 17AC,13.2,13.2,0.0,,0.405,0.4,148.1,,,2017.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 18AC OCGT,OCGT,DE0 18AC,336.0,336.0,0.0,,0.396,0.308,151.2,,,1981.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 19AC OCGT,OCGT,DE0 19AC,31.9,31.9,0.0,,0.405,0.4,148.1,,,2011.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 1AC OCGT,OCGT,DE0 1AC,41.4,41.4,0.0,,0.405,0.4,148.1,,,2015.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 20AC OCGT,OCGT,DE0 20AC,6.1,6.1,0.0,,0.405,0.4,148.1,,,2011.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 21AC OCGT,OCGT,DE0 21AC,25.2,25.2,0.0,,0.405,0.4,148.1,,,2014.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 22AC OCGT,OCGT,DE0 22AC,27.4,27.4,0.0,,0.405,0.4,148.1,,,2019.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 23AC OCGT,OCGT,DE0 23AC,16.1,16.1,0.0,,0.405,0.4,148.1,,,2016.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 24AC OCGT,OCGT,DE0 24AC,44.9,44.9,0.0,,0.405,0.4,148.1,,,2015.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 25AC OCGT,OCGT,DE0 25AC,67.9,67.9,0.0,,0.405,0.4,148.1,,,2014.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 26AC OCGT,OCGT,DE0 26AC,29.5,29.5,0.0,,0.405,0.4,148.1,,,2013.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 27AC OCGT,OCGT,DE0 27AC,15.0,15.0,0.0,,0.405,0.4,148.1,,,2017.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 28AC OCGT,OCGT,DE0 28AC,170.1,170.1,0.0,,0.374,0.361,160.3,,,1999.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 29AC OCGT,OCGT,DE0 29AC,337.2,337.2,0.0,,0.393,0.396,153.3,,,2004.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 2AC OCGT,OCGT,DE0 2AC,54.0,54.0,0.0,,0.405,0.4,148.1,,,2016.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 30AC OCGT,OCGT,DE0 30AC,39.6,39.6,0.0,,0.405,0.4,148.1,,,2017.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 31AC OCGT,OCGT,DE0 31AC,92.9,92.9,0.0,,0.399,0.4,150.2,,,2010.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 32AC OCGT,OCGT,DE0 32AC,72.0,72.0,0.0,,0.405,0.4,148.1,,,2012.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 33AC OCGT,OCGT,DE0 33AC,42.7,42.7,0.0,,0.405,0.4,148.1,,,2010.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 34AC OCGT,OCGT,DE0 34AC,47.1,47.1,0.0,,0.405,0.4,148.1,,,2015.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 35AC OCGT,OCGT,DE0 35AC,97.9,97.9,0.0,,0.361,0.312,165.6,,,1978.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 36AC OCGT,OCGT,DE0 36AC,42.1,42.1,0.0,,0.405,0.4,148.1,,,2011.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 37AC OCGT,OCGT,DE0 37AC,35.3,35.3,0.0,,0.405,0.4,148.1,,,2015.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 38AC OCGT,OCGT,DE0 38AC,113.9,113.9,0.0,,0.405,0.371,148.1,,,2005.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 39AC OCGT,OCGT,DE0 39AC,60.4,60.4,0.0,,0.405,0.4,148.1,,,2022.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 3AC OCGT,OCGT,DE0 3AC,76.1,76.1,0.0,,0.405,0.4,148.1,,,2013.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 40AC OCGT,OCGT,DE0 40AC,163.1,83.2,79.9,kapazitaetsreserve,0.429,0.351,140.4,,,1994.0,Kirchlengern GT1 83 MW kapazitaetsreserve,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 41AC OCGT,OCGT,DE0 41AC,341.8,43.6,298.3,bnbm,0.405,0.383,148.1,,,2022.0,Leipheim (bnBm) 310 MW bnbm,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 42AC OCGT,OCGT,DE0 42AC,29.0,29.0,0.0,,0.405,0.4,148.1,,,2017.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 43AC OCGT,OCGT,DE0 43AC,73.1,73.1,0.0,,0.405,0.4,148.1,,,2009.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 44AC OCGT,OCGT,DE0 44AC,105.5,105.5,0.0,,0.365,0.321,164.2,,,1981.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 45AC OCGT,OCGT,DE0 45AC,185.3,185.3,0.0,,0.361,0.349,167.6,,,1994.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 46AC OCGT,OCGT,DE0 46AC,23.8,23.8,0.0,,0.405,0.4,148.1,,,2017.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 47AC OCGT,OCGT,DE0 47AC,47.3,47.3,0.0,,0.405,0.4,148.1,,,2016.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 48AC OCGT,OCGT,DE0 48AC,20.4,20.4,0.0,,0.405,0.4,148.1,,,2014.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 49AC OCGT,OCGT,DE0 49AC,17.5,17.5,0.0,,0.405,0.4,148.1,,,2017.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 4AC OCGT,OCGT,DE0 4AC,23.4,23.4,0.0,,0.405,0.4,148.1,,,2014.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 50AC OCGT,OCGT,DE0 50AC,5.2,5.2,0.0,,0.405,0.4,148.1,,,2015.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 51AC OCGT,OCGT,DE0 51AC,28.3,28.3,0.0,,0.405,0.4,148.1,,,2004.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 52AC OCGT,OCGT,DE0 52AC,75.5,75.5,0.0,,0.405,0.4,148.1,,,2015.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 53AC OCGT,OCGT,DE0 53AC,28.5,28.5,0.0,,0.405,0.4,148.1,,,2017.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 54AC OCGT,OCGT,DE0 54AC,16.3,16.3,0.0,,0.405,0.4,148.1,,,2016.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 55AC OCGT,OCGT,DE0 55AC,19.1,19.1,0.0,,0.405,0.4,148.1,,,2015.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 56AC OCGT,OCGT,DE0 56AC,41.5,41.5,0.0,,0.405,0.4,148.1,,,2017.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 57AC OCGT,OCGT,DE0 57AC,49.3,49.3,0.0,,0.405,0.4,148.1,,,2005.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 58AC OCGT,OCGT,DE0 58AC,41.3,41.3,0.0,,0.405,0.4,148.1,,,2014.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 59AC OCGT,OCGT,DE0 59AC,11.9,11.9,0.0,,0.405,0.4,148.1,,,2015.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 5AC OCGT,OCGT,DE0 5AC,122.9,122.9,0.0,,0.405,0.4,148.1,,,2014.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 60AC OCGT,OCGT,DE0 60AC,44.3,44.3,0.0,,0.405,0.4,148.1,,,2014.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 61AC OCGT,OCGT,DE0 61AC,34.5,34.5,0.0,,0.405,0.4,148.1,,,2013.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 62AC OCGT,OCGT,DE0 62AC,7.8,7.8,0.0,,0.405,0.4,148.1,,,2014.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 63AC OCGT,OCGT,DE0 63AC,10.6,10.6,0.0,,0.405,0.4,148.1,,,2013.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 64AC OCGT,OCGT,DE0 64AC,117.9,117.9,0.0,,0.405,0.4,148.1,,,2017.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 65AC OCGT,OCGT,DE0 65AC,34.1,34.1,0.0,,0.405,0.4,148.1,,,2016.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 66AC OCGT,OCGT,DE0 66AC,21.6,21.6,0.0,,0.405,0.4,148.1,,,2012.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 67AC OCGT,OCGT,DE0 67AC,23.0,23.0,0.0,,0.405,0.4,148.1,,,2014.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 68AC OCGT,OCGT,DE0 68AC,8.9,8.9,0.0,,0.405,0.4,148.1,,,2014.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 69AC OCGT,OCGT,DE0 69AC,21.1,21.1,0.0,,0.405,0.4,148.1,,,2012.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 6AC OCGT,OCGT,DE0 6AC,23.2,23.2,0.0,,0.405,0.4,148.1,,,2017.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 70AC OCGT,OCGT,DE0 70AC,23.8,23.8,0.0,,0.405,0.4,148.1,,,2016.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 71AC OCGT,OCGT,DE0 71AC,17.7,17.7,0.0,,0.405,0.4,148.1,,,2016.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 72AC OCGT,OCGT,DE0 72AC,8.4,8.4,0.0,,0.405,0.4,148.1,,,2013.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 73AC OCGT,OCGT,DE0 73AC,9.9,9.9,0.0,,0.405,0.4,148.1,,,2014.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 74AC OCGT,OCGT,DE0 74AC,76.9,76.9,0.0,,0.405,0.4,148.1,,,2017.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 75AC OCGT,OCGT,DE0 75AC,40.6,40.6,0.0,,0.405,0.4,148.1,,,2017.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 76AC OCGT,OCGT,DE0 76AC,16.7,16.7,0.0,,0.405,0.4,148.1,,,2015.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 77AC OCGT,OCGT,DE0 77AC,32.4,32.4,0.0,,0.405,0.4,148.1,,,2014.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 78AC OCGT,OCGT,DE0 78AC,23.6,23.6,0.0,,0.405,0.4,148.1,,,2016.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 79AC OCGT,OCGT,DE0 79AC,23.2,23.2,0.0,,0.405,0.4,148.1,,,2016.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 7AC OCGT,OCGT,DE0 7AC,13.6,13.6,0.0,,0.405,0.4,148.1,,,2016.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 80AC OCGT,OCGT,DE0 80AC,10.4,10.4,0.0,,0.405,0.4,148.1,,,2012.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 81AC OCGT,OCGT,DE0 81AC,58.2,58.2,0.0,,0.405,0.4,148.1,,,2017.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 82AC OCGT,OCGT,DE0 82AC,18.9,18.9,0.0,,0.405,0.4,148.1,,,2018.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 83AC OCGT,OCGT,DE0 83AC,20.9,20.9,0.0,,0.405,0.4,148.1,,,2015.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 84AC OCGT,OCGT,DE0 84AC,45.5,45.5,0.0,,0.405,0.4,148.1,,,2015.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 85AC OCGT,OCGT,DE0 85AC,33.4,33.4,0.0,,0.405,0.4,148.1,,,2016.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 86AC OCGT,OCGT,DE0 86AC,106.1,106.1,0.0,,0.405,0.4,148.1,,,2014.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 87AC OCGT,OCGT,DE0 87AC,152.0,152.0,0.0,,0.405,0.39,148.1,,,2018.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 88AC OCGT,OCGT,DE0 88AC,7.2,7.2,0.0,,0.405,0.4,148.1,,,2016.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 89AC OCGT,OCGT,DE0 89AC,385.1,21.4,363.7,bnbm,0.405,0.381,148.1,,,2023.0,Biblis GT1-11 (bnBm) 378 MW bnbm,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 8AC OCGT,OCGT,DE0 8AC,11.5,11.5,0.0,,0.405,0.4,148.1,,,2019.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 90AC OCGT,OCGT,DE0 90AC,2.7,2.7,0.0,,0.405,0.4,148.1,,,2015.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 91AC OCGT,OCGT,DE0 91AC,22.5,22.5,0.0,,0.405,0.4,148.1,,,2013.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 92AC OCGT,OCGT,DE0 92AC,20.5,20.5,0.0,,0.405,0.4,148.1,,,2013.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 93AC OCGT,OCGT,DE0 93AC,16.3,16.3,0.0,,0.405,0.4,148.1,,,2016.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 94AC OCGT,OCGT,DE0 94AC,30.7,30.7,0.0,,0.405,0.4,148.1,,,2013.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 95AC OCGT,OCGT,DE0 95AC,73.9,73.9,0.0,,0.39,0.367,153.7,,,2003.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 96AC OCGT,OCGT,DE0 96AC,281.7,281.7,0.0,,0.405,0.315,148.1,,,1977.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 97AC OCGT,OCGT,DE0 97AC,34.7,34.7,0.0,,0.405,0.4,148.1,,,2018.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 98AC OCGT,OCGT,DE0 98AC,12.6,12.6,0.0,,0.405,0.4,148.1,,,2012.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 99AC OCGT,OCGT,DE0 99AC,8.7,8.7,0.0,,0.405,0.4,148.1,,,2017.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 9AC OCGT,OCGT,DE0 9AC,19.7,19.7,0.0,,0.405,0.4,148.1,,,2016.0,,vintage curve from OPSD efficiency_data (README); BNetzA Kraftwerksliste for reserve
+DE0 0AC biomass,biomass,DE0 0AC,16.5,16.5,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 10AC biomass,biomass,DE0 10AC,127.4,127.4,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 11AC biomass,biomass,DE0 11AC,155.8,155.8,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 12AC biomass,biomass,DE0 12AC,56.0,56.0,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 13AC biomass,biomass,DE0 13AC,4.6,4.6,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 14AC biomass,biomass,DE0 14AC,208.9,208.9,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 15AC biomass,biomass,DE0 15AC,44.2,44.2,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 16AC biomass,biomass,DE0 16AC,100.4,100.4,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 17AC biomass,biomass,DE0 17AC,112.3,112.3,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 18AC biomass,biomass,DE0 18AC,127.9,127.9,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 19AC biomass,biomass,DE0 19AC,50.4,50.4,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 1AC biomass,biomass,DE0 1AC,58.3,58.3,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 20AC biomass,biomass,DE0 20AC,64.0,64.0,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 21AC biomass,biomass,DE0 21AC,128.9,128.9,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 22AC biomass,biomass,DE0 22AC,80.2,80.2,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 23AC biomass,biomass,DE0 23AC,171.6,171.6,0.0,,0.454,0.454,20.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 24AC biomass,biomass,DE0 24AC,115.5,115.5,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 25AC biomass,biomass,DE0 25AC,44.9,44.9,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 26AC biomass,biomass,DE0 26AC,18.7,18.7,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 27AC biomass,biomass,DE0 27AC,36.0,36.0,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 28AC biomass,biomass,DE0 28AC,78.7,78.7,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 29AC biomass,biomass,DE0 29AC,152.2,152.2,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 2AC biomass,biomass,DE0 2AC,30.8,30.8,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 30AC biomass,biomass,DE0 30AC,30.2,30.2,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 31AC biomass,biomass,DE0 31AC,283.2,283.2,0.0,,0.417,0.417,22.6,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 32AC biomass,biomass,DE0 32AC,6.3,6.3,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 33AC biomass,biomass,DE0 33AC,23.7,23.7,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 34AC biomass,biomass,DE0 34AC,197.7,197.7,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 35AC biomass,biomass,DE0 35AC,155.0,155.0,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 36AC biomass,biomass,DE0 36AC,295.3,295.3,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 37AC biomass,biomass,DE0 37AC,128.9,128.9,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 38AC biomass,biomass,DE0 38AC,83.2,83.2,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 39AC biomass,biomass,DE0 39AC,44.8,44.8,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 3AC biomass,biomass,DE0 3AC,82.8,82.8,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 40AC biomass,biomass,DE0 40AC,125.7,125.7,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 41AC biomass,biomass,DE0 41AC,241.8,241.8,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 42AC biomass,biomass,DE0 42AC,133.6,133.6,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 43AC biomass,biomass,DE0 43AC,203.9,203.9,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 44AC biomass,biomass,DE0 44AC,309.8,309.8,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 45AC biomass,biomass,DE0 45AC,64.8,64.8,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 46AC biomass,biomass,DE0 46AC,125.4,125.4,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 47AC biomass,biomass,DE0 47AC,19.5,19.5,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 48AC biomass,biomass,DE0 48AC,70.3,70.3,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 49AC biomass,biomass,DE0 49AC,140.9,140.9,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 4AC biomass,biomass,DE0 4AC,79.8,79.8,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 50AC biomass,biomass,DE0 50AC,14.8,14.8,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 51AC biomass,biomass,DE0 51AC,28.8,28.8,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 52AC biomass,biomass,DE0 52AC,38.9,38.9,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 53AC biomass,biomass,DE0 53AC,9.5,9.5,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 54AC biomass,biomass,DE0 54AC,150.1,150.1,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 55AC biomass,biomass,DE0 55AC,51.4,51.4,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 56AC biomass,biomass,DE0 56AC,191.0,191.0,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 57AC biomass,biomass,DE0 57AC,121.8,121.8,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 58AC biomass,biomass,DE0 58AC,99.8,99.8,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 59AC biomass,biomass,DE0 59AC,87.1,87.1,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 5AC biomass,biomass,DE0 5AC,166.0,166.0,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 60AC biomass,biomass,DE0 60AC,137.7,137.7,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 61AC biomass,biomass,DE0 61AC,24.4,24.4,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 62AC biomass,biomass,DE0 62AC,56.6,56.6,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 63AC biomass,biomass,DE0 63AC,27.9,27.9,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 64AC biomass,biomass,DE0 64AC,66.8,66.8,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 65AC biomass,biomass,DE0 65AC,25.3,25.3,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 66AC biomass,biomass,DE0 66AC,52.9,52.9,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 67AC biomass,biomass,DE0 67AC,66.7,66.7,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 68AC biomass,biomass,DE0 68AC,56.4,56.4,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 69AC biomass,biomass,DE0 69AC,55.0,55.0,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 6AC biomass,biomass,DE0 6AC,197.2,197.2,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 70AC biomass,biomass,DE0 70AC,137.2,137.2,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 71AC biomass,biomass,DE0 71AC,212.7,212.7,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 72AC biomass,biomass,DE0 72AC,66.8,66.8,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 73AC biomass,biomass,DE0 73AC,23.1,23.1,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 74AC biomass,biomass,DE0 74AC,78.1,78.1,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 75AC biomass,biomass,DE0 75AC,17.2,17.2,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 76AC biomass,biomass,DE0 76AC,52.9,52.9,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 77AC biomass,biomass,DE0 77AC,24.9,24.9,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 78AC biomass,biomass,DE0 78AC,158.7,158.7,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 79AC biomass,biomass,DE0 79AC,142.3,142.3,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 7AC biomass,biomass,DE0 7AC,158.7,158.7,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 80AC biomass,biomass,DE0 80AC,73.5,73.5,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 81AC biomass,biomass,DE0 81AC,42.9,42.9,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 82AC biomass,biomass,DE0 82AC,33.4,33.4,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 83AC biomass,biomass,DE0 83AC,36.9,36.9,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 84AC biomass,biomass,DE0 84AC,75.9,75.9,0.0,,0.444,0.444,21.2,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 85AC biomass,biomass,DE0 85AC,165.0,165.0,0.0,,0.463,0.463,20.3,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 86AC biomass,biomass,DE0 86AC,127.5,127.5,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 87AC biomass,biomass,DE0 87AC,64.7,64.7,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 88AC biomass,biomass,DE0 88AC,15.2,15.2,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 89AC biomass,biomass,DE0 89AC,68.0,68.0,0.0,,0.439,0.439,21.5,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 8AC biomass,biomass,DE0 8AC,31.2,31.2,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 90AC biomass,biomass,DE0 90AC,90.1,90.1,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 91AC biomass,biomass,DE0 91AC,15.3,15.3,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 92AC biomass,biomass,DE0 92AC,44.5,44.5,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 93AC biomass,biomass,DE0 93AC,57.9,57.9,0.0,,0.437,0.437,21.6,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 94AC biomass,biomass,DE0 94AC,56.7,56.7,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 95AC biomass,biomass,DE0 95AC,47.6,47.6,0.0,,0.427,0.427,22.2,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 96AC biomass,biomass,DE0 96AC,39.9,39.9,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 97AC biomass,biomass,DE0 97AC,50.7,50.7,0.0,,0.429,0.429,22.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 98AC biomass,biomass,DE0 98AC,22.0,22.0,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 99AC biomass,biomass,DE0 99AC,160.4,160.4,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 9AC biomass,biomass,DE0 9AC,51.1,51.1,0.0,,0.468,0.468,20.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 13AC coal,coal,DE0 13AC,468.4,0.0,390.0,netzreserve,0.356,,95.9,1.6,,,Fenne MKV+HKV 390 MW netzreserve,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 15AC coal,coal,DE0 15AC,92.5,123.0,0.0,,0.396,0.395,86.6,2.0,,,HKW West Frankfurt 2+3 123 MW market,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 19AC coal,coal,DE0 19AC,772.8,778.0,250.0,netzreserve,0.448,0.4,77.1,2.5,,,Heilbronn 7 (market until 1 Mar 2026) 778 MW market; Heilbronn 5+6 250 MW netzreserve,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 21AC coal,coal,DE0 21AC,9.5,9.5,0.0,,0.405,0.405,84.8,1.6,,,"small units (<50 MW, not mapped); keep",model as built
+DE0 24AC coal,coal,DE0 24AC,823.2,725.0,0.0,,0.424,0.45,81.1,1.3,,,Walsum 10 725 MW market,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 29AC coal,coal,DE0 29AC,354.8,0.0,472.0,netzreserve,0.453,,76.3,1.6,,,Zolling 5 472 MW netzreserve,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 2AC coal,coal,DE0 2AC,3434.8,1098.0,860.0,netzreserve,0.381,0.449,89.9,2.0,,,GKM 9 843 MW market; GKM 6 255 MW market; GKM 7 425 MW netzreserve; GKM 8 435 MW netzreserve,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 32AC coal,coal,DE0 32AC,1015.6,834.0,517.0,netzreserve,0.451,0.46,76.5,2.0,,,RDK 8 834 MW market; RDK 7 517 MW netzreserve,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 33AC coal,coal,DE0 33AC,790.9,1052.0,0.0,,0.34,0.455,100.3,1.3,,,Datteln 4 1052 MW market,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 34AC coal,coal,DE0 34AC,2.4,2.4,0.0,,0.356,0.356,95.9,1.6,,,"small units (<50 MW, not mapped); keep",model as built
+DE0 36AC coal,coal,DE0 36AC,0.0,726.0,0.0,,,0.46,,0.5,,,Wilhelmshaven (Onyx) 726 MW market; MISSING IN MODEL (add generator),BNetzA Kraftwerksliste; OPSD coordinates -> DE0 36AC
+DE0 39AC coal,coal,DE0 39AC,433.0,49.0,522.0,netzreserve,0.376,0.4,91.0,2.0,,,Offenbach EVO 49 MW market; Staudinger 5 522 MW netzreserve,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 3AC coal,coal,DE0 3AC,115.8,189.0,0.0,,0.407,0.41,84.3,0.5,,,Tiefstack 189 MW market,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 40AC coal,coal,DE0 40AC,3.1,3.1,0.0,,0.356,0.356,95.9,1.6,,,"small units (<50 MW, not mapped); keep",model as built
+DE0 45AC coal,coal,DE0 45AC,56.8,19.0,0.0,,0.356,0.33,95.9,1.3,,,Leverkusen G11 (CHP) 19 MW market,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 53AC coal,coal,DE0 53AC,11.3,11.3,0.0,,0.415,0.415,82.9,1.6,,,"small units (<50 MW, not mapped); keep",model as built
+DE0 5AC coal,coal,DE0 5AC,584.1,653.0,0.0,,0.387,0.4,88.6,2.5,,,Reuter West D 282 MW market; Reuter West E 282 MW market; Moabit 89 MW market,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 62AC coal,coal,DE0 62AC,386.4,514.0,0.0,,0.41,0.432,83.8,0.5,,,Rostock 514 MW market,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 64AC coal,coal,DE0 64AC,7.1,7.1,0.0,,0.356,0.356,95.9,1.6,,,"small units (<50 MW, not mapped); keep",model as built
+DE0 75AC coal,coal,DE0 75AC,1038.6,0.0,1382.0,netzreserve,0.374,,91.5,1.6,,,Bexbach 726 MW netzreserve; Weiher 3 656 MW netzreserve,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 76AC coal,coal,DE0 76AC,18.3,18.3,0.0,,0.33,0.33,103.2,1.6,,,"small units (<50 MW, not mapped); keep",model as built
+DE0 78AC coal,coal,DE0 78AC,204.5,272.0,0.0,,0.398,0.4,86.3,2.0,,,GKH 1+2 Hannover 272 MW market,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 7AC coal,coal,DE0 7AC,26.2,26.2,0.0,,0.338,0.338,101.0,1.6,,,"small units (<50 MW, not mapped); keep",model as built
+DE0 81AC coal,coal,DE0 81AC,2567.3,0.0,1125.0,netzreserve,0.362,,94.5,1.6,,,Scholven B+C 690 MW netzreserve; Herne 4 435 MW netzreserve,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 84AC coal,coal,DE0 84AC,541.3,746.0,720.0,netzreserve,0.378,0.46,90.7,1.3,,,Trianel Luenen 746 MW market; Bergkamen A 720 MW netzreserve,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 86AC coal,coal,DE0 86AC,190.2,253.0,0.0,,0.407,0.36,84.3,0.5,,,Wedel 1+2 253 MW market,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 87AC coal,coal,DE0 87AC,131.0,54.0,0.0,,0.356,0.34,95.9,1.3,,,"Krefeld-Uerdingen (Currenta, CHP) 54 MW market",BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 96AC coal,coal,DE0 96AC,1157.0,323.0,433.0,netzreserve,0.401,0.44,85.8,2.5,,,Altbach/Deizisau HKW 2 323 MW market; Walheim 2 148 MW closed_2025; Altbach/Deizisau HKW 1 433 MW netzreserve,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 98AC coal,coal,DE0 98AC,13.6,13.6,0.0,,0.356,0.356,95.9,1.6,,,"small units (<50 MW, not mapped); keep",model as built
+DE0 99AC coal,coal,DE0 99AC,49.5,33.0,0.0,,0.447,0.4,77.3,0.5,,,Flensburg DT9 33 MW market,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 0AC lignite,lignite,DE0 0AC,1.9,1.9,0.0,,0.33,0.33,119.4,,,,"small units (<50 MW, not mapped); keep",model as built
+DE0 12AC lignite,lignite,DE0 12AC,0.9,0.9,0.0,,0.33,0.33,119.4,,,,"small units (<50 MW, not mapped); keep",model as built
+DE0 14AC lignite,lignite,DE0 14AC,1.4,1.4,0.0,,0.33,0.33,119.4,,,,"small units (<50 MW, not mapped); keep",model as built
+DE0 22AC lignite,lignite,DE0 22AC,3068.9,3980.0,0.0,,0.399,0.402,99.5,,,,Boxberg N 500 MW market; Boxberg P 500 MW market; Boxberg Q 840 MW market; Boxberg R 630 MW market; Schwarze Pumpe A 755 MW market; Schwarze Pumpe B 755 MW market,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 25AC lignite,lignite,DE0 25AC,4763.7,3439.0,0.0,,0.335,0.403,117.8,,,,Neurath F (BoA 2) 1060 MW market; Neurath G (BoA 3) 1060 MW market; Weisweiler G 663 MW market; Weisweiler H 656 MW market; Weisweiler F (closed 1 Jan 2025) 321 MW closed,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 28AC lignite,lignite,DE0 28AC,728.7,945.0,0.0,,0.388,0.397,102.1,,,,Schkopau A 450 MW market; Schkopau B 450 MW market; Amsdorf (CHP) 45 MW market,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 31AC lignite,lignite,DE0 31AC,13.6,13.6,0.0,,0.434,0.434,91.9,,,,"small units (<50 MW, not mapped); keep",model as built
+DE0 38AC lignite,lignite,DE0 38AC,0.8,0.8,0.0,,0.33,0.33,119.4,,,,"small units (<50 MW, not mapped); keep",model as built
+DE0 39AC lignite,lignite,DE0 39AC,1.4,1.4,0.0,,0.33,0.33,119.4,,,,"small units (<50 MW, not mapped); keep",model as built
+DE0 41AC lignite,lignite,DE0 41AC,1.2,1.2,0.0,,0.33,0.33,119.4,,,,"small units (<50 MW, not mapped); keep",model as built
+DE0 45AC lignite,lignite,DE0 45AC,2649.0,2437.0,0.0,,0.372,0.382,106.6,,,,"Niederaussem K (BoA 1) 944 MW market; Niederaussem G 628 MW market; Niederaussem H 648 MW market; Berrenrath, Frechen, Goldenberg (CHP, briquetting) 217 MW market; Merkenich 6 75 MW closed_2025",BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 49AC lignite,lignite,DE0 49AC,2312.8,2000.0,0.0,,0.384,0.36,103.2,,,,Jaenschwalde A 500 MW market; Jaenschwalde B 500 MW market; Jaenschwalde C 500 MW market; Jaenschwalde D 500 MW market,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 60AC lignite,lignite,DE0 60AC,0.9,0.9,0.0,,0.33,0.33,119.4,,,,"small units (<50 MW, not mapped); keep",model as built
+DE0 63AC lignite,lignite,DE0 63AC,41.3,54.0,0.0,,0.374,0.37,106.0,,,,Kassel DT1/DT2 (CHP) 54 MW market,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 6AC lignite,lignite,DE0 6AC,0.6,0.6,0.0,,0.33,0.33,119.4,,,,"small units (<50 MW, not mapped); keep",model as built
+DE0 74AC lignite,lignite,DE0 74AC,1398.4,1813.0,0.0,,0.399,0.414,99.6,,,,Lippendorf R 891 MW market; Lippendorf S 891 MW market; Waehlitz 31 MW market,BNetzA Kraftwerksliste; OPSD; operators (see README)
+DE0 79AC lignite,lignite,DE0 79AC,14.6,14.6,0.0,,0.33,0.33,119.4,,,,"small units (<50 MW, not mapped); keep",model as built
+DE0 0AC oil,oil,DE0 0AC,7.4,3.9,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 10AC oil,oil,DE0 10AC,19.6,10.3,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 11AC oil,oil,DE0 11AC,19.4,10.2,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 12AC oil,oil,DE0 12AC,5.4,2.8,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 13AC oil,oil,DE0 13AC,5.5,2.9,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 14AC oil,oil,DE0 14AC,62.7,32.9,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 15AC oil,oil,DE0 15AC,312.9,164.2,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 16AC oil,oil,DE0 16AC,15.9,8.4,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 17AC oil,oil,DE0 17AC,3.6,1.9,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 18AC oil,oil,DE0 18AC,13.5,7.1,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 19AC oil,oil,DE0 19AC,48.1,25.2,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 1AC oil,oil,DE0 1AC,14.6,7.6,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 20AC oil,oil,DE0 20AC,2.6,1.4,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 21AC oil,oil,DE0 21AC,30.2,15.9,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 22AC oil,oil,DE0 22AC,2.0,1.0,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 23AC oil,oil,DE0 23AC,2.1,1.1,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 24AC oil,oil,DE0 24AC,38.4,20.1,0.0,,0.35,0.35,185.2,,0.64,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 25AC oil,oil,DE0 25AC,21.4,11.2,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 26AC oil,oil,DE0 26AC,5.3,2.8,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 27AC oil,oil,DE0 27AC,8.0,4.2,0.0,,0.35,0.35,185.2,,0.98,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 28AC oil,oil,DE0 28AC,69.5,36.5,0.0,,0.375,0.375,173.4,,0.16,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 29AC oil,oil,DE0 29AC,176.5,92.6,0.0,,0.344,0.344,188.4,,0.64,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 2AC oil,oil,DE0 2AC,29.9,15.7,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 30AC oil,oil,DE0 30AC,3.0,1.6,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 31AC oil,oil,DE0 31AC,31.8,16.7,0.0,,0.35,0.35,185.2,,0.99,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 32AC oil,oil,DE0 32AC,229.3,120.3,0.0,,0.358,0.358,181.5,,0.41,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 33AC oil,oil,DE0 33AC,23.9,12.5,0.0,,0.35,0.35,185.2,,0.95,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 34AC oil,oil,DE0 34AC,7.8,4.1,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 35AC oil,oil,DE0 35AC,7.6,4.0,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 36AC oil,oil,DE0 36AC,21.8,11.5,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 37AC oil,oil,DE0 37AC,7.1,3.7,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 38AC oil,oil,DE0 38AC,24.4,12.8,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 39AC oil,oil,DE0 39AC,241.9,126.9,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 3AC oil,oil,DE0 3AC,65.0,34.1,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 40AC oil,oil,DE0 40AC,24.5,12.9,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 41AC oil,oil,DE0 41AC,4.0,2.1,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 42AC oil,oil,DE0 42AC,34.6,18.1,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 43AC oil,oil,DE0 43AC,14.1,7.4,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 44AC oil,oil,DE0 44AC,42.7,22.4,0.0,,0.35,0.35,185.2,,0.31,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 45AC oil,oil,DE0 45AC,202.4,106.2,0.0,,0.35,0.35,185.2,,0.43,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 46AC oil,oil,DE0 46AC,54.8,28.8,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 47AC oil,oil,DE0 47AC,15.3,8.0,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 48AC oil,oil,DE0 48AC,15.1,7.9,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 49AC oil,oil,DE0 49AC,2.8,1.5,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 4AC oil,oil,DE0 4AC,26.7,14.0,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 50AC oil,oil,DE0 50AC,2.5,1.3,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 51AC oil,oil,DE0 51AC,3.5,1.8,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 52AC oil,oil,DE0 52AC,91.4,48.0,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 53AC oil,oil,DE0 53AC,10.5,5.5,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 54AC oil,oil,DE0 54AC,0.9,0.5,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 55AC oil,oil,DE0 55AC,504.8,25.6,456.0,netzreserve,0.355,0.355,182.6,,0.1,,Ingolstadt 3+4 (oil steam) 720 MW netzreserve,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 56AC oil,oil,DE0 56AC,4.4,2.3,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 57AC oil,oil,DE0 57AC,10.4,5.5,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 58AC oil,oil,DE0 58AC,3.7,1.9,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 59AC oil,oil,DE0 59AC,6.4,3.4,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 5AC oil,oil,DE0 5AC,69.8,36.6,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 60AC oil,oil,DE0 60AC,11.9,6.2,0.0,,0.35,0.35,185.2,,0.97,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 61AC oil,oil,DE0 61AC,60.4,31.7,0.0,,0.369,0.369,176.2,,0.36,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 62AC oil,oil,DE0 62AC,1.4,0.8,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 63AC oil,oil,DE0 63AC,5.1,2.7,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 64AC oil,oil,DE0 64AC,29.0,15.2,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 65AC oil,oil,DE0 65AC,1.3,0.7,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 66AC oil,oil,DE0 66AC,30.4,16.0,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 67AC oil,oil,DE0 67AC,4.2,2.2,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 68AC oil,oil,DE0 68AC,8.7,4.6,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 69AC oil,oil,DE0 69AC,5.4,2.8,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 6AC oil,oil,DE0 6AC,10.7,5.6,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 70AC oil,oil,DE0 70AC,6.7,3.5,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 71AC oil,oil,DE0 71AC,8.7,4.6,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 72AC oil,oil,DE0 72AC,8.3,4.4,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 73AC oil,oil,DE0 73AC,3.4,1.8,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 74AC oil,oil,DE0 74AC,23.1,12.1,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 75AC oil,oil,DE0 75AC,11.3,5.9,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 76AC oil,oil,DE0 76AC,16.7,8.8,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 77AC oil,oil,DE0 77AC,31.9,16.7,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 78AC oil,oil,DE0 78AC,11.1,5.8,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 79AC oil,oil,DE0 79AC,4.5,2.4,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 7AC oil,oil,DE0 7AC,3.0,1.6,0.0,,0.35,0.35,185.2,,0.96,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 80AC oil,oil,DE0 80AC,9.3,4.9,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 81AC oil,oil,DE0 81AC,28.2,14.8,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 82AC oil,oil,DE0 82AC,8.1,4.3,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 83AC oil,oil,DE0 83AC,7.6,4.0,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 84AC oil,oil,DE0 84AC,52.0,27.3,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 85AC oil,oil,DE0 85AC,29.8,15.7,0.0,,0.35,0.35,185.2,,0.94,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 86AC oil,oil,DE0 86AC,24.8,13.0,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 87AC oil,oil,DE0 87AC,54.4,28.6,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 88AC oil,oil,DE0 88AC,3.8,2.0,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 89AC oil,oil,DE0 89AC,33.8,17.7,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 8AC oil,oil,DE0 8AC,11.2,5.9,0.0,,0.35,0.35,185.2,,0.15,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 90AC oil,oil,DE0 90AC,214.7,112.7,0.0,,0.36,0.36,180.4,,0.02,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 91AC oil,oil,DE0 91AC,9.9,5.2,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 92AC oil,oil,DE0 92AC,12.1,6.3,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 93AC oil,oil,DE0 93AC,1.0,0.5,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 94AC oil,oil,DE0 94AC,9.2,4.8,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 95AC oil,oil,DE0 95AC,7.9,4.2,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 96AC oil,oil,DE0 96AC,41.7,21.9,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 97AC oil,oil,DE0 97AC,5.8,3.0,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 98AC oil,oil,DE0 98AC,7.4,3.9,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 99AC oil,oil,DE0 99AC,0.3,0.2,0.0,,0.35,0.35,185.2,,1.0,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 9AC oil,oil,DE0 9AC,6.5,3.4,0.0,,0.35,0.35,185.2,,0.9,,,"BNetzA Systemanalyse 2025 Tab. 1 (market oil 1,650 MW): non-reserve capacity scaled pro rata; oil_backup_genset_share = ppm Combustion Engine share (mostly emergency gensets, NEA)"
+DE0 0AC waste,waste,DE0 0AC,71.3,71.3,0.0,,0.292,0.292,101.2,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 10AC waste,waste,DE0 10AC,25.1,25.1,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 11AC waste,waste,DE0 11AC,50.0,50.0,0.0,,0.33,0.33,93.6,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 12AC waste,waste,DE0 12AC,0.1,0.1,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 13AC waste,waste,DE0 13AC,16.0,16.0,0.0,,0.33,0.33,93.6,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 14AC waste,waste,DE0 14AC,19.4,19.4,0.0,,0.326,0.326,94.3,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 15AC waste,waste,DE0 15AC,299.2,299.2,0.0,,0.253,0.253,111.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 17AC waste,waste,DE0 17AC,2.6,2.6,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 18AC waste,waste,DE0 18AC,52.0,52.0,0.0,,0.282,0.282,103.4,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 19AC waste,waste,DE0 19AC,0.3,0.3,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 1AC waste,waste,DE0 1AC,4.2,4.2,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 21AC waste,waste,DE0 21AC,30.3,30.3,0.0,,0.28,0.28,103.8,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 22AC waste,waste,DE0 22AC,66.2,66.2,0.0,,0.282,0.282,103.4,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 23AC waste,waste,DE0 23AC,11.0,11.0,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 24AC waste,waste,DE0 24AC,108.8,108.8,0.0,,0.296,0.296,100.2,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 25AC waste,waste,DE0 25AC,32.0,32.0,0.0,,0.31,0.31,97.2,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 26AC waste,waste,DE0 26AC,14.0,14.0,0.0,,0.33,0.33,93.6,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 27AC waste,waste,DE0 27AC,20.1,20.1,0.0,,0.283,0.283,103.2,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 28AC waste,waste,DE0 28AC,88.2,88.2,0.0,,0.29,0.29,101.6,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 29AC waste,waste,DE0 29AC,80.5,80.5,0.0,,0.309,0.309,97.4,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 30AC waste,waste,DE0 30AC,0.2,0.2,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 31AC waste,waste,DE0 31AC,93.8,93.8,0.0,,0.33,0.33,93.6,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 33AC waste,waste,DE0 33AC,35.9,35.9,0.0,,0.33,0.33,93.6,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 34AC waste,waste,DE0 34AC,1.2,1.2,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 35AC waste,waste,DE0 35AC,31.0,31.0,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 36AC waste,waste,DE0 36AC,20.0,20.0,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 37AC waste,waste,DE0 37AC,0.5,0.5,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 38AC waste,waste,DE0 38AC,7.1,7.1,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 39AC waste,waste,DE0 39AC,35.9,35.9,0.0,,0.271,0.271,106.2,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 3AC waste,waste,DE0 3AC,36.3,36.3,0.0,,0.287,0.287,102.2,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 40AC waste,waste,DE0 40AC,33.3,33.3,0.0,,0.269,0.269,106.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 41AC waste,waste,DE0 41AC,16.4,16.4,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 42AC waste,waste,DE0 42AC,8.4,8.4,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 43AC waste,waste,DE0 43AC,21.8,21.8,0.0,,0.289,0.289,101.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 44AC waste,waste,DE0 44AC,41.9,41.9,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 45AC waste,waste,DE0 45AC,288.5,288.5,0.0,,0.246,0.246,113.3,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 46AC waste,waste,DE0 46AC,37.5,37.5,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 48AC waste,waste,DE0 48AC,0.5,0.5,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 49AC waste,waste,DE0 49AC,54.5,54.5,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 4AC waste,waste,DE0 4AC,8.6,8.6,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 50AC waste,waste,DE0 50AC,20.0,20.0,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 51AC waste,waste,DE0 51AC,64.0,64.0,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 52AC waste,waste,DE0 52AC,178.9,178.9,0.0,,0.33,0.33,93.6,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 53AC waste,waste,DE0 53AC,26.8,26.8,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 54AC waste,waste,DE0 54AC,18.9,18.9,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 55AC waste,waste,DE0 55AC,26.7,26.7,0.0,,0.325,0.325,94.5,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 56AC waste,waste,DE0 56AC,134.8,134.8,0.0,,0.224,0.224,120.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 57AC waste,waste,DE0 57AC,18.0,18.0,0.0,,0.296,0.296,100.1,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 58AC waste,waste,DE0 58AC,0.1,0.1,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 5AC waste,waste,DE0 5AC,52.2,52.2,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 60AC waste,waste,DE0 60AC,14.7,14.7,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 61AC waste,waste,DE0 61AC,0.9,0.9,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 62AC waste,waste,DE0 62AC,18.8,18.8,0.0,,0.328,0.328,94.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 63AC waste,waste,DE0 63AC,50.7,50.7,0.0,,0.261,0.261,108.8,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 64AC waste,waste,DE0 64AC,70.4,70.4,0.0,,0.356,0.356,89.4,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 66AC waste,waste,DE0 66AC,6.3,6.3,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 69AC waste,waste,DE0 69AC,26.3,26.3,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 6AC waste,waste,DE0 6AC,3.0,3.0,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 70AC waste,waste,DE0 70AC,18.8,18.8,0.0,,0.29,0.29,101.5,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 71AC waste,waste,DE0 71AC,67.8,67.8,0.0,,0.325,0.325,94.5,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 73AC waste,waste,DE0 73AC,7.5,7.5,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 74AC waste,waste,DE0 74AC,19.3,19.3,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 75AC waste,waste,DE0 75AC,7.6,7.6,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 77AC waste,waste,DE0 77AC,12.5,12.5,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 78AC waste,waste,DE0 78AC,40.7,40.7,0.0,,0.291,0.291,101.3,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 80AC waste,waste,DE0 80AC,16.4,16.4,0.0,,0.276,0.276,104.9,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 81AC waste,waste,DE0 81AC,121.5,121.5,0.0,,0.311,0.311,97.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 82AC waste,waste,DE0 82AC,20.4,20.4,0.0,,0.377,0.377,86.4,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 83AC waste,waste,DE0 83AC,28.1,28.1,0.0,,0.259,0.259,109.4,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 84AC waste,waste,DE0 84AC,47.5,47.5,0.0,,0.325,0.325,94.5,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 85AC waste,waste,DE0 85AC,27.2,27.2,0.0,,0.33,0.33,93.6,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 86AC waste,waste,DE0 86AC,11.5,11.5,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 87AC waste,waste,DE0 87AC,0.5,0.5,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 89AC waste,waste,DE0 89AC,94.8,94.8,0.0,,0.309,0.309,97.6,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 90AC waste,waste,DE0 90AC,1.7,1.7,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 95AC waste,waste,DE0 95AC,31.4,31.4,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 96AC waste,waste,DE0 96AC,11.2,11.2,0.0,,0.328,0.328,94.0,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 97AC waste,waste,DE0 97AC,10.4,10.4,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 98AC waste,waste,DE0 98AC,0.5,0.5,0.0,,0.205,0.205,128.7,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
+DE0 9AC waste,waste,DE0 9AC,34.0,34.0,0.0,,0.33,0.33,93.6,,,,"fleet-level must-run, see thermal_parameters.csv",Energy-Charts public net generation 2025 (test week excluded)
