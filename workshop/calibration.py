@@ -95,7 +95,7 @@ PARAMS = {
     "s_max_pu_de": 0.6,
     # C1: carriers with a heat-led must-run floor (chp_must_run.csv); add
     # "lignite" for the C2 variant (floor not temperature driven, README_chp).
-    "chp_carriers": ["CCGT", "coal"],
+    "chp_carriers": ["CCGT", "coal", "lignite"],
     # C3: bid of non-controllable must-take wind/solar; -500 is the EPEX
     # harmonised minimum clearing price.
     "must_take_bid": -500.0,
