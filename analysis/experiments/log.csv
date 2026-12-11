@@ -1,0 +1,2 @@
+time,tag,set,git,objective,price_mae_mean,curt_mae_mean,price_ratio,curt_ratio,n_weeks,levers,note
+2026-12-11T09:32,baseline,tuning,bc1d9d8,1.0,21.63,29.28,1.0,1.0,11,{},"baseline, 11 tuning weeks"

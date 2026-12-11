@@ -1,0 +1,13 @@
+# Screening set: 4 tuning weeks spread over the seasons, for quick A/B tests of
+# a lever (~4 min). Decisions to keep a lever are made on the full tuning set
+# (config/config.tuning.yaml), see workshop/MASTERPLAN.md section 2.
+#
+#   pixi run python analysis/run_experiment.py <tag> --set screen
+
+backcast:
+  weeks:
+  - "2025-01-06"
+  - "2025-04-07"
+  - "2025-06-23"
+  - "2025-10-13"
+  observed_dir: data/backcast/observed_tuning
