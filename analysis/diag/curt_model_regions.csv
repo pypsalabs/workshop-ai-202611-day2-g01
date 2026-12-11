@@ -1,0 +1,122 @@
+week,region,tech,gwh
+2025-01-06,50Hertz NE,onwind,6.705416947868064
+2025-01-06,50Hertz NE,solar,0.0
+2025-01-06,Lower Saxony,onwind,78.94433338934532
+2025-01-06,Lower Saxony,solar,2.2094457289142784
+2025-01-06,Offshore Baltic,offwind,0.16657454186977588
+2025-01-06,Offshore Büttel,offwind,1.1929385308518645
+2025-01-06,Offshore Ems/Jade,offwind,97.98416781721733
+2025-01-06,SH+HH,onwind,7.190947931166823
+2025-01-06,SH+HH,solar,0.0
+2025-01-06,South/West,onwind,2.598398240078465
+2025-01-06,South/West,solar,0.0
+2025-02-10,50Hertz NE,onwind,0.0
+2025-02-10,50Hertz NE,solar,0.0
+2025-02-10,Lower Saxony,onwind,35.438300694282056
+2025-02-10,Lower Saxony,solar,0.14555364046617117
+2025-02-10,Offshore Baltic,offwind,0.0
+2025-02-10,Offshore Büttel,offwind,0.0
+2025-02-10,Offshore Ems/Jade,offwind,50.97771912290391
+2025-02-10,SH+HH,onwind,3.588941534430805
+2025-02-10,SH+HH,solar,0.0
+2025-02-10,South/West,onwind,0.032930626110411684
+2025-02-10,South/West,solar,0.0
+2025-03-10,50Hertz NE,onwind,0.0
+2025-03-10,50Hertz NE,solar,0.0
+2025-03-10,Lower Saxony,onwind,0.07515521153671918
+2025-03-10,Lower Saxony,solar,0.0
+2025-03-10,Offshore Baltic,offwind,0.0
+2025-03-10,Offshore Büttel,offwind,0.0
+2025-03-10,Offshore Ems/Jade,offwind,0.33517772764491294
+2025-03-10,SH+HH,onwind,0.0
+2025-03-10,SH+HH,solar,0.0
+2025-03-10,South/West,onwind,0.30301391875224126
+2025-03-10,South/West,solar,0.37760860865039925
+2025-04-07,50Hertz NE,onwind,0.9104120568806521
+2025-04-07,50Hertz NE,solar,0.13197930578544445
+2025-04-07,Lower Saxony,onwind,27.401784770914713
+2025-04-07,Lower Saxony,solar,15.546999383013315
+2025-04-07,Offshore Baltic,offwind,0.0
+2025-04-07,Offshore Büttel,offwind,2.3464971924567495
+2025-04-07,Offshore Ems/Jade,offwind,36.140579544237
+2025-04-07,SH+HH,onwind,8.910417935587425
+2025-04-07,SH+HH,solar,0.007401520762804295
+2025-04-07,South/West,onwind,2.0102870085816846
+2025-04-07,South/West,solar,1.11779498832323
+2025-05-12,50Hertz NE,onwind,3.5788384502932233
+2025-05-12,50Hertz NE,solar,0.7245062394356586
+2025-05-12,Lower Saxony,onwind,26.66316932283903
+2025-05-12,Lower Saxony,solar,50.25539789140193
+2025-05-12,Offshore Baltic,offwind,0.0
+2025-05-12,Offshore Büttel,offwind,1.6034891189679379
+2025-05-12,Offshore Ems/Jade,offwind,48.83963211370338
+2025-05-12,SH+HH,onwind,1.2375390472449872
+2025-05-12,SH+HH,solar,0.0
+2025-05-12,South/West,onwind,0.8472840221161346
+2025-05-12,South/West,solar,2.038078065187562
+2025-06-23,50Hertz NE,onwind,12.067969525151412
+2025-06-23,50Hertz NE,solar,3.477809604299301
+2025-06-23,Lower Saxony,onwind,91.96198887624944
+2025-06-23,Lower Saxony,solar,25.79497895024048
+2025-06-23,Offshore Baltic,offwind,0.36294243367356127
+2025-06-23,Offshore Büttel,offwind,3.816054850716632
+2025-06-23,Offshore Ems/Jade,offwind,104.49602547097535
+2025-06-23,SH+HH,onwind,25.786807912006115
+2025-06-23,SH+HH,solar,0.09612033918072144
+2025-06-23,South/West,onwind,13.450281551079001
+2025-06-23,South/West,solar,8.785443713910217
+2025-07-14,50Hertz NE,onwind,0.10706253756289845
+2025-07-14,50Hertz NE,solar,0.23191740825434087
+2025-07-14,Lower Saxony,onwind,0.6811837666407131
+2025-07-14,Lower Saxony,solar,2.7219955584748576
+2025-07-14,Offshore Baltic,offwind,0.0
+2025-07-14,Offshore Büttel,offwind,0.0
+2025-07-14,Offshore Ems/Jade,offwind,1.0307449178188852
+2025-07-14,SH+HH,onwind,0.0
+2025-07-14,SH+HH,solar,0.0
+2025-07-14,South/West,onwind,0.1646427970027344
+2025-07-14,South/West,solar,1.8164259898774238
+2025-08-11,50Hertz NE,onwind,0.037462326990090875
+2025-08-11,50Hertz NE,solar,0.2590274956213091
+2025-08-11,Lower Saxony,onwind,4.238481809011586
+2025-08-11,Lower Saxony,solar,12.413102188626464
+2025-08-11,Offshore Baltic,offwind,0.0
+2025-08-11,Offshore Büttel,offwind,0.1574031413877143
+2025-08-11,Offshore Ems/Jade,offwind,5.316659416759693
+2025-08-11,SH+HH,onwind,2.5709135380196178
+2025-08-11,SH+HH,solar,0.0
+2025-08-11,South/West,onwind,0.17196281602413332
+2025-08-11,South/West,solar,0.5336145363309213
+2025-10-13,50Hertz NE,onwind,0.0
+2025-10-13,50Hertz NE,solar,0.0
+2025-10-13,Lower Saxony,onwind,4.692647234287369
+2025-10-13,Lower Saxony,solar,1.0154393081712896
+2025-10-13,Offshore Baltic,offwind,0.0
+2025-10-13,Offshore Büttel,offwind,0.0
+2025-10-13,Offshore Ems/Jade,offwind,11.104343042240682
+2025-10-13,SH+HH,onwind,0.0
+2025-10-13,SH+HH,solar,0.0
+2025-10-13,South/West,onwind,0.0
+2025-10-13,South/West,solar,0.0
+2025-11-10,50Hertz NE,onwind,0.0
+2025-11-10,50Hertz NE,solar,0.0
+2025-11-10,Lower Saxony,onwind,28.493077218595108
+2025-11-10,Lower Saxony,solar,0.048488336233430504
+2025-11-10,Offshore Baltic,offwind,0.0
+2025-11-10,Offshore Büttel,offwind,0.0
+2025-11-10,Offshore Ems/Jade,offwind,48.16787349266535
+2025-11-10,SH+HH,onwind,0.0
+2025-11-10,SH+HH,solar,0.0
+2025-11-10,South/West,onwind,0.0
+2025-11-10,South/West,solar,0.0
+2025-12-08,50Hertz NE,onwind,0.0
+2025-12-08,50Hertz NE,solar,0.0
+2025-12-08,Lower Saxony,onwind,56.628934533469234
+2025-12-08,Lower Saxony,solar,0.30858099715660803
+2025-12-08,Offshore Baltic,offwind,0.0
+2025-12-08,Offshore Büttel,offwind,0.0
+2025-12-08,Offshore Ems/Jade,offwind,96.41084274190698
+2025-12-08,SH+HH,onwind,7.797545182881968
+2025-12-08,SH+HH,solar,0.0
+2025-12-08,South/West,onwind,0.0
+2025-12-08,South/West,solar,0.0

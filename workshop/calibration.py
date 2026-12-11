@@ -43,7 +43,7 @@ LEVERS = {
     "fuel_prices_by_date": True,  # B1
     "line_rating": True,  # E1
     "chp_must_run": True,  # C1
-    "res_bids": False,  # C3: no price effect on tuning set, 3.5x solve time
+    "res_bids": False,  # C3: no price change on tuning/screen sets (price floor 0 set by zero-cost units), 3.5x solve time
     "neighbour_thermal": True,  # D4
     "hydro_water_value": True,  # C6
     "phs_availability": True,  # C6b
