@@ -1,0 +1,22 @@
+# Tuning set: the two training weeks plus one week in each other month of 2025
+# (workshop/MASTERPLAN.md, section 2). Observed files built by
+# analysis/fetch/build_observed_weeks.py with the organisers' method.
+#
+#   pixi run snakemake backcast_all -c4 --configfile config/config.backcast.yaml config/config.tuning.yaml
+#
+# The holdout weeks (data/backcast/observed_holdout/) are deliberately not here.
+
+backcast:
+  weeks:
+  - "2025-01-06"
+  - "2025-02-10"
+  - "2025-03-10"
+  - "2025-04-07"
+  - "2025-05-12"
+  - "2025-06-23"
+  - "2025-07-14"
+  - "2025-08-11"
+  - "2025-10-13"
+  - "2025-11-10"
+  - "2025-12-08"
+  observed_dir: data/backcast/observed_tuning
