@@ -1,2 +1,3 @@
 time,tag,set,git,objective,price_mae_mean,curt_mae_mean,price_ratio,curt_ratio,n_weeks,levers,note
 2026-12-11T09:32,baseline,tuning,bc1d9d8,1.0,21.63,29.28,1.0,1.0,11,{},"baseline, 11 tuning weeks"
+2026-12-11T09:49,B1_fuel_by_date,tuning,324a72a,0.9636,20.24,28.5,0.9608,0.9664,11,"{""fuel_prices_by_date"": true}","B1: TTF/API2/EUA per delivery day, no adders"
