@@ -1,0 +1,4 @@
+carrier,model_carrier,a_GW,c_GW_per_K,T0_C,quantile,floor_at_0C,floor_at_15C,share_hours_below_in_sample,lomo_mae_monthly_p05_GW,lomo_bias_GW,lomo_share_below_min,lomo_share_below_max,n_hours,n_hours_price_lt20
+gas,CCGT,1.047,0.41,11.0,0.05,5.55,1.05,0.05,0.29,-0.03,0.0,0.193,8040,1023
+hard coal,coal,0.245,0.121,13.0,0.05,1.82,0.25,0.05,0.26,-0.14,0.0,0.288,8040,1023
+lignite,lignite,2.653,0.173,10.5,0.05,4.47,2.65,0.05,0.99,-0.35,0.0,0.243,8040,1023

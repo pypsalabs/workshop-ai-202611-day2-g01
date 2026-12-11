@@ -41,6 +41,9 @@ LEVERS = {
     "thermal_availability": True,  # C5
     "must_run_biomass_waste": True,  # B4
     "fuel_prices_by_date": True,  # B1
+    "line_rating": True,  # E1
+    "chp_must_run": True,  # C1
+    "res_bids": False,  # C3
 }
 
 LEVER_ORDER = [
@@ -53,6 +56,9 @@ LEVER_ORDER = [
     "fr_nuclear",
     "border_limits",
     "fuel_prices_by_date",
+    "line_rating",
+    "res_bids",
+    "chp_must_run",
 ]
 
 PARAMS = {
@@ -77,6 +83,16 @@ PARAMS = {
     # B2b: hard coal = API2 + transport from ARA ports, per unit 0.5-2.5,
     # fleet mean 1.6 EUR/MWh_th (thermal_units_de.csv).
     "coal_transport_default": 1.6,
+    # E1: usable share of the thermal rating of German AC lines in the grid
+    # run. PyPSA-Eur default 0.7 approximates the n-1 margin; one global
+    # value fitted on the whole tuning set (not per week).
+    "s_max_pu_de": 0.6,
+    # C1: carriers with a heat-led must-run floor (chp_must_run.csv); add
+    # "lignite" for the C2 variant (floor not temperature driven, README_chp).
+    "chp_carriers": ["CCGT", "coal"],
+    # C3: bid of non-controllable must-take wind/solar; -500 is the EPEX
+    # harmonised minimum clearing price.
+    "must_take_bid": -500.0,
 }
 
 
@@ -432,6 +448,103 @@ def lever_res_profiles(n, variant, config):
     local = pd.DatetimeIndex(local_dates(n))
     s = am.solar_scale(local, float(sp.at["a", "value"]), float(sp.at["b", "value"])).to_numpy()
     pmax[solar] = (pmax[solar] * s[:, None]).clip(0, 1)
+
+
+def lever_line_rating(n, variant, config):
+    """
+    E1: n-1 security margin of German AC lines (grid run only).
+
+    The model's lines are aggregated corridors; how much of their summed
+    thermal rating the TSOs can use under n-1 is not known per line, so one
+    global factor applies to all lines with both ends in Germany. The market
+    run merges the German zone, so it is unaffected.
+    """
+    de = n.buses.country == "DE"
+    idx = n.lines.index[n.lines.bus0.map(de) & n.lines.bus1.map(de)]
+    n.lines.loc[idx, "s_max_pu"] = PARAMS["s_max_pu_de"]
+
+
+def lever_res_bids(n, variant, config):
+    """
+    C3: bids of German wind and solar by remuneration segment.
+
+    data/backcast/inputs/res_bid_segments.csv (README_res_bids.md): share of
+    capacity and bid per segment, from the 2025 split of fixed EEG tariff,
+    market premium with and without sec. 51 EEG, and other direct marketing
+    (netztransparenz, Energy-Charts); bid = -(anzulegender Wert - market
+    value) where the premium is paid in negative hours, ~0 where sec. 51
+    removes it, market floor for the non-controllable fixed tariff. Each
+    German generator is split into one copy per segment (same carrier,
+    bus and availability), so the curtailment metric still counts all.
+    PARAMS["must_take_bid"] replaces the -500 floor bid of must-take segments.
+    """
+    seg = pd.read_csv(INPUTS / "res_bid_segments.csv")
+    seg.loc[seg.bid_eur_mwh <= -500, "bid_eur_mwh"] = PARAMS["must_take_bid"]
+    groups = {"solar": ["solar", "solar-hsat"], "onwind": ["onwind"],
+              "offwind": ["offwind-ac", "offwind-dc", "offwind-float",
+                          "offwind-ac-relocated"]}  # fmt: skip
+    pmax = n.generators_t.p_max_pu
+    new_pmax = {}
+    for key, carriers in groups.items():
+        s = seg[seg.carrier == key].reset_index(drop=True)
+        if s.empty:
+            continue
+        g = n.generators
+        idx = g.index[(g.bus.map(n.buses.country) == "DE") & g.carrier.isin(carriers)]
+        for name in idx:
+            r = g.loc[name]
+            for i, row in s.iterrows():
+                if i == 0:
+                    continue
+                new = f"{name} {row.segment}"
+                n.add(
+                    "Generator", new, bus=r.bus, carrier=r.carrier,
+                    p_nom=r.p_nom * row.share_of_capacity,
+                    marginal_cost=row.bid_eur_mwh, efficiency=r.efficiency,
+                )  # fmt: skip
+                if name in pmax:
+                    new_pmax[new] = pmax[name].values
+                else:
+                    n.generators.at[new, "p_max_pu"] = r.p_max_pu
+            n.generators.at[name, "p_nom"] = r.p_nom * s.share_of_capacity.iloc[0]
+            n.generators.at[name, "marginal_cost"] = s.bid_eur_mwh.iloc[0]
+    if new_pmax:
+        set_t(n, "p_max_pu", pd.DataFrame(new_pmax))
+
+
+def lever_chp_must_run(n, variant, config):
+    """
+    C1: heat-led CHP must-run of German gas (CCGT) and hard-coal plants.
+
+    Floor P_mr(T) = a + c * max(0, T0 - T) in GW, T = daily mean German
+    temperature (ERA5 from the 2025 cutout, population weighted, a model
+    input for any week: data/backcast/inputs/temperature_de_daily.csv).
+    Parameters: 5 % quantile regression on hourly Energy-Charts generation
+    2025 without September (data/backcast/inputs/chp_must_run.csv,
+    README_chp.md; leave-one-month-out MAE 0.29 GW gas, 0.26 GW coal).
+    OCGT are peakers, not CHP; lignite's floor is not temperature driven.
+    Applied as p_min_pu on all German units of the carrier, after the other
+    levers have set p_nom and p_max_pu.
+    """
+    par = pd.read_csv(INPUTS / "chp_must_run.csv").set_index("model_carrier")
+    temp = pd.read_csv(INPUTS / "temperature_de_daily.csv", index_col="date", parse_dates=True)
+    sns = pd.DatetimeIndex(n.snapshots)
+    day = (sns.tz_convert("UTC").tz_localize(None) if sns.tz else sns).normalize()
+    T = temp.T_daily_C.reindex(day, method="ffill").to_numpy()
+    pmax = n.generators_t.p_max_pu
+    for carrier in PARAMS["chp_carriers"]:
+        p = par.loc[carrier]
+        mr = (p.a_GW + p.c_GW_per_K * np.maximum(0.0, p.T0_C - T)) * 1e3
+        idx = de_gens(n, carrier)
+        cap = n.generators.loc[idx, "p_nom"].sum()
+        if cap <= 0:
+            continue
+        pu = mr / cap
+        cols = {}
+        for name in idx:
+            top = pmax[name].to_numpy() if name in pmax else np.full(len(sns), n.generators.at[name, "p_max_pu"])
+            cols[name] = np.minimum(pu, top - 1e-3)
+        set_t(n, "p_min_pu", pd.DataFrame(cols))
 
 
 def thermal_costs(n):

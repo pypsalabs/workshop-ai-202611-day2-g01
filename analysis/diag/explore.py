@@ -1,0 +1,13 @@
+import pypsa, pandas as pd
+n = pypsa.Network("/home/coder/snap/pkg2_all/2025-06-23/solved_market.nc")
+print(n.snapshots[:3], len(n.snapshots))
+print(n.buses.groupby("country").size())
+print(n.buses.carrier.value_counts())
+de = n.buses.index[n.buses.country=="DE"]; print(list(de)[:10])
+g=n.generators; print(g.groupby([g.bus.map(n.buses.country)=="DE","carrier"]).p_nom.sum()/1e3)
+s=n.storage_units; print(s.groupby([s.bus.map(n.buses.country),"carrier"]).p_nom.sum().loc[["DE","AT","CH","FR","NO"] if "NO" in s.bus.map(n.buses.country).values else ["DE","AT","CH","FR"]])
+print(n.links.carrier.value_counts()); print(n.loads.carrier.value_counts())
+print(n.stores.carrier.value_counts() if len(n.stores) else "no stores")
+print(n.buses_t.marginal_price.loc[:, n.buses.carrier=="AC"].iloc[:5,:8])
+print(s[s.bus.isin(de)].marginal_cost.describe())
+print(n.generators[n.generators.carrier=="load"].head() if "load" in n.generators.carrier.values else "")
